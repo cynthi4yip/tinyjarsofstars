@@ -1,0 +1,3020 @@
+<!-- ✦ TINY JARS OF STARS — Squarespace Code Block ✦ -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* Force full width and height in Squarespace */
+  .sqs-block-code,
+  .sqs-block-code .sqs-block-content,
+  .sqs-block-code .code-block,
+  .fe-block-code,
+  .fe-block-code .sqs-block-content { 
+    padding: 0 !important; 
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  /* Remove section padding that Squarespace adds */
+  .sqs-layout .sqs-col-12,
+  .sqs-layout .sqs-block,
+  [data-block-type="code"] {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+  /* Fluid Engine overrides */
+  .fe-block-yui_3_17_2_1_1 { padding: 0 !important; }
+  body.sqs-edit-mode-active #sjar,
+  #sjar {
+    width: 100vw !important;
+    min-height: 100vh !important;
+    margin-left: calc(-50vw + 50%) !important;
+  }
+
+
+
+  #sjar {
+    --cream: #fdf6ec;
+    --warm-gold: #c9a84c;
+    --soft-gold: #e8d5a3;
+    --deep-amber: #8b5e2a;
+    --glass-tint: rgba(200, 230, 255, 0.18);
+    --glass-edge: rgba(255, 255, 255, 0.55);
+    --cork: #c4975a;
+    --cork-dark: #a07840;
+    --star-gold: #f0c040;
+    --star-shadow: #c89820;
+    --text-dark: #3a2a12;
+  }
+
+  #sjar {
+    background-color: #1a0e2e;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(80, 40, 120, 0.5) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(40, 20, 80, 0.6) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 50%, rgba(25, 15, 50, 0.8) 0%, transparent 100%);
+    font-family: 'Quicksand', sans-serif;
+    color: var(--soft-gold);
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    user-select: none;
+    box-sizing: border-box;
+  }
+  #sjar *, #sjar *::before, #sjar *::after { box-sizing: border-box; }
+
+  /* Starfield background */
+  #sjar .starfield {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  #sjar .starfield span {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: white;
+    opacity: 0;
+    animation: twinkle var(--dur, 3s) var(--delay, 0s) infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(1); }
+    50% { opacity: var(--bright, 0.7); transform: scale(1.5); }
+  }
+
+  /* Page title */
+  #sjar .page-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 5vw, 2.8rem);
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-align: center;
+    color: var(--soft-gold);
+    opacity: 0.9;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 2;
+  }
+  #sjar .page-subtitle {
+    font-size: clamp(0.75rem, 2vw, 0.9rem);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(232, 213, 163, 0.5);
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Scene container */
+  #sjar .scene {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* Prompt text */
+  #sjar .prompt {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    color: rgba(232, 213, 163, 0.85);
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: 0.05em;
+    min-height: 2em;
+    transition: opacity 0.5s;
+    animation: promptBob 2.5s ease-in-out infinite;
+  }
+  @keyframes promptBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* ======= BOTTLE WRAPPER ======= */
+  #sjar .bottle-wrapper {
+    position: relative;
+    cursor: pointer;
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Idle shake teaser */
+  #sjar .bottle-wrapper.idle-hint {
+    animation: idleHint 6s ease-in-out infinite;
+  }
+  @keyframes idleHint {
+    0%, 88%, 100% { transform: rotate(0deg) translateX(0); }
+    90% { transform: rotate(-2deg) translateX(-2px); }
+    92% { transform: rotate(2deg) translateX(2px); }
+    94% { transform: rotate(-1.5deg) translateX(-1.5px); }
+    96% { transform: rotate(1deg) translateX(1px); }
+    98% { transform: rotate(0deg) translateX(0); }
+  }
+
+  /* Shake animation — slow, gentle rock */
+  #sjar .bottle-wrapper.shaking {
+    animation: shake 1.6s ease-in-out;
+  }
+  @keyframes shake {
+    0%   { transform: rotate(0deg) translateX(0); }
+    12%  { transform: rotate(-4deg) translateX(-3px); }
+    25%  { transform: rotate(4deg) translateX(3px); }
+    38%  { transform: rotate(-3.5deg) translateX(-2.5px); }
+    50%  { transform: rotate(3deg) translateX(2px); }
+    62%  { transform: rotate(-2deg) translateX(-1.5px); }
+    74%  { transform: rotate(1.5deg) translateX(1px); }
+    85%  { transform: rotate(-1deg) translateX(-0.5px); }
+    93%  { transform: rotate(0.5deg) translateX(0.5px); }
+    100% { transform: rotate(0deg) translateX(0); }
+  }
+
+  /* ======= JAR SVG wrapper ======= */
+  #sjar .jar-svg-wrap {
+    position: relative;
+    width: 200px;
+    height: 510px;
+    filter: drop-shadow(0 14px 40px rgba(0,0,0,0.6));
+  }
+  #sjar .jar-svg-wrap svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* Cork group — JS drives all animation, no CSS transition */
+  #sjar #corkGroup {
+    transform-origin: 110px 71px;
+    will-change: transform;
+  }
+
+  /* Stars gently drift at rest; physics takes over during shaking */
+  #sjar .mini-star-g {
+    transform-box: fill-box;
+    transform-origin: center;
+    will-change: transform;
+    animation: starDrift var(--drift-dur, 3s) var(--drift-delay, 0s) ease-in-out infinite alternate;
+  }
+  #sjar .bottle-wrapper.shaking .mini-star-g {
+    animation: none;
+  }
+  @keyframes starDrift {
+    0%   { transform: translate(var(--ax, 0px), var(--ay, 0px)) rotate(var(--rot-a, 0deg)); }
+    100% { transform: translate(var(--bx2, 2px), var(--by2, 2px)) rotate(var(--rot-b, 5deg)); }
+  }
+
+  @media (max-width: 480px) {
+    .bottle-wrapper { width: 155px; }
+    .jar-svg-wrap { width: 155px; height: 395px; }
+  }
+
+  /* ======= FLYING STAR ======= */
+  /* Flying star element — JS positions and animates this */
+  #sjar #flyingStarEl {
+    flex-shrink: 0;
+  }
+  #sjar #flyingStarEl svg {
+    width: 90px;
+    height: 90px;
+    display: block;
+  }
+  @keyframes flyStarFloat {
+    0%   { transform: scale(1) rotate(-6deg); }
+    100% { transform: scale(1.06) rotate(6deg); }
+  }
+
+  /* Message popup — star + card stacked, centred on screen */
+  #sjar .flying-star-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    pointer-events: none;
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    transform: translate(-50%, -50%);
+  }
+  #sjar .flying-star-container.show {
+    display: flex;
+    animation: msgFadeIn 0.5s ease forwards;
+  }
+  #sjar .flying-star-container .kindness-message,
+  #sjar .flying-star-container .btn-row {
+    pointer-events: all;
+  }
+  @keyframes msgFadeIn {
+    0%   { opacity: 0; transform: translate(-50%, -46%); }
+    100% { opacity: 1; transform: translate(-50%, -50%); }
+  }
+
+  /* Kindness message */
+  #sjar .kindness-message {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(122, 79, 122, 0.30);
+    border-radius: 16px;
+    padding: 24px 30px;
+    max-width: min(80vw, 420px);
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+  #sjar .message-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #7a4f7a;
+    margin-bottom: 12px;
+  }
+  #sjar .message-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 3.5vw, 1.45rem);
+    font-weight: 300;
+    line-height: 1.65;
+    color: #2a1a3e;
+    letter-spacing: 0.02em;
+  }
+
+  /* Button row beneath message */
+  #sjar .btn-row {
+    display: none;
+    flex-direction: row;
+    gap: 12px;
+    margin-top: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 103;
+    pointer-events: all;
+  }
+  #sjar .btn-row.show { display: flex; }
+
+  /* On mobile: stack buttons vertically, Write A Star on top */
+  @media (max-width: 600px) {
+    #sjar .btn-row {
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 280px;
+    }
+    #sjar .btn-row .jar-btn {
+      width: 100%;
+      text-align: center;
+    }
+    #sjar .btn-row .btn-share { order: -1; }
+    #sjar .btn-row .btn-close { order:  0; }
+  }
+
+  #sjar .jar-btn {
+    padding: 11px 24px;
+    border-radius: 50px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s, border-color 0.25s, transform 0.15s;
+    position: relative;
+  }
+  #sjar .jar-btn:active { transform: scale(0.96); }
+
+  /* Close button — outline style
+     Text #2a1a3e on white bg = 13.1:1 contrast (WCAG AAA)
+     Border #5a3a7a on white = 4.8:1 (passes WCAG AA for UI components) */
+  #sjar .btn-close {
+    background: #ede0f7;
+    border: 2px solid #5a3a7a;
+    color: #2a1a3e;
+  }
+  #sjar .btn-close:hover {
+    background: #dcc8f0;
+    border-color: #2a1a3e;
+  }
+
+  /* Share button — filled style
+     #fdf0d5 on #2a1a3e = 10.2:1 contrast (WCAG AAA) */
+  #sjar .btn-share {
+    background: #2a1a3e;
+    border: 2px solid #2a1a3e;
+    color: #fdf0d5;
+  }
+  #sjar .btn-share:hover {
+    background: #3d2860;
+    border-color: #3d2860;
+  }
+
+  /* ── Write A Star modal ── */
+  #sjar .write-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 5, 25, 0.70);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  #sjar .write-modal-backdrop.show { display: flex; animation: fadeIn 0.3s ease; }
+
+  #sjar .write-modal {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 24px;
+    padding: 36px 28px 28px;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: relative;
+  }
+  #sjar .write-modal-icon {
+    text-align: center;
+    font-size: 2.2rem;
+    line-height: 1;
+  }
+  #sjar .write-modal h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-weight: 400;
+    color: #2a1a3e;
+    text-align: center;
+    margin: 0;
+    line-height: 1.3;
+  }
+  #sjar .write-modal-prompt {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.0rem;
+    color: #5a3a7a;
+    text-align: center;
+    line-height: 1.6;
+    margin: -4px 0 0;
+  }
+  #sjar .write-textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid rgba(122, 79, 122, 0.35);
+    border-radius: 14px;
+    font-family: 'Quicksand', sans-serif;
+    font-style: normal;
+    font-size: 0.95rem;
+    color: #2a1a3e;
+    background: rgba(237, 224, 247, 0.25);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    box-sizing: border-box;
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+  }
+  #sjar .write-textarea:focus {
+    border-color: #7a4f7a;
+    background: rgba(237, 224, 247, 0.45);
+  }
+  #sjar .write-textarea::placeholder { color: rgba(90,58,122,0.45); font-style: italic; }
+  #sjar .write-char-count {
+    font-size: 0.70rem;
+    color: #9a79aa;
+    text-align: right;
+    margin-top: -12px;
+    letter-spacing: 0.05em;
+  }
+  #sjar .write-btn-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+  #sjar .write-submit-btn {
+    flex: 2;
+    padding: 13px 20px;
+    background: #2a1a3e;
+    color: #fdf0d5;
+    border: 2px solid #2a1a3e;
+    border-radius: 50px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  #sjar .write-submit-btn:hover { background: #3d2860; border-color: #3d2860; }
+  #sjar .write-submit-btn:active { transform: scale(0.97); }
+  #sjar .write-cancel-btn {
+    flex: 1;
+    padding: 13px 16px;
+    background: #ede0f7;
+    color: #2a1a3e;
+    border: 2px solid #5a3a7a;
+    border-radius: 50px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  #sjar .write-cancel-btn:hover { background: #dcc8f0; }
+  #sjar .write-cancel-btn:active { transform: scale(0.97); }
+  #sjar .write-close-x {
+    position: absolute;
+    top: 14px; right: 16px;
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #7a4f7a;
+    line-height: 1;
+    padding: 4px 6px;
+  }
+  #sjar .write-close-x:hover { color: #2a1a3e; }
+
+  /* Glowing star animation when user's star drops into bottle */
+  @keyframes starGlow {
+    0%   { filter: drop-shadow(0 0 4px rgba(200,160,255,0.6)); }
+    50%  { filter: drop-shadow(0 0 18px rgba(200,160,255,1.0)) drop-shadow(0 0 32px rgba(150,80,220,0.7)); }
+    100% { filter: drop-shadow(0 0 4px rgba(200,160,255,0.6)); }
+  }
+  @keyframes starDropIn {
+    0%   { opacity: 0; transform: translate(-50%, -60%) scale(0.3) rotate(-20deg); }
+    40%  { opacity: 1; transform: translate(-50%, -20%) scale(1.1) rotate(5deg); }
+    70%  { transform: translate(-50%, 0%) scale(0.95) rotate(-3deg); }
+    100% { transform: translate(-50%, 0%) scale(1) rotate(0deg); opacity: 0; }
+  }
+  #sjar #writeDropStar {
+    position: fixed;
+    left: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    width: 80px;
+    height: 80px;
+    display: none;
+  }
+
+  /* Falling star particles */
+  #sjar .particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99;
+    font-size: 1rem;
+    animation: particleFall var(--dur, 1.5s) ease-out forwards;
+    opacity: 1;
+  }
+  @keyframes particleFall {
+    0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translateY(200px) rotate(360deg) scale(0.3); opacity: 0; }
+  }
+
+  /* Overlay when star is shown */
+  #sjar .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 5, 25, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 50;
+    cursor: pointer;
+  }
+  #sjar .overlay.show { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (max-width: 480px) {
+    .bottle-wrapper { width: 155px; }
+    .jar-svg-wrap { width: 155px; height: 395px; }
+  }
+
+</style>
+<div id="sjar">
+
+
+<!-- Starfield -->
+<div class="starfield" id="starfield"></div>
+
+<!-- Title -->
+<h1 class="page-title">✦ Tiny Jars of Stars ✦</h1>
+<p class="page-subtitle">a moment of kindness, just for you</p>
+
+<!-- Prompt -->
+<p class="prompt" id="prompt">Give the bottle a little shake ✨</p>
+
+<!-- Scene -->
+<div class="scene">
+  <div class="bottle-wrapper idle-hint" id="bottleWrapper" onclick="onBottleClick()" role="button" aria-label="Shake the bottle to receive a star">
+
+    <!-- Watercolour Jar SVG -->
+    <div class="jar-svg-wrap">
+
+      <!--
+        Apothecary bottle SVG — matches reference watercolour illustration
+        ViewBox: 0 0 220 560
+        Structure (top→bottom):
+          Cork dome:      y  8 – 95   (rounded dome, sits proud of neck)
+          Cork shadow/base:   y 88 – 110
+          Neck collar:    y 105 – 155  (narrow, ~80px wide, with glass rim ring)
+          Shoulder curve: y 150 – 195  (widens from ~80 to ~180px)
+          Body:           y 190 – 515  (wide rect ~180px, heavily rounded corners)
+          Base:           y 510 – 530  (slight taper, flat bottom)
+        Stars clip:       y 195 – 512
+      -->
+      <svg viewBox="0 0 220 560" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Watercolour paper texture -->
+          <filter id="wc" x="-8%" y="-8%" width="116%" height="116%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.60" numOctaves="4" stitchTiles="stitch" result="noise"/>
+            <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+            <feBlend in="SourceGraphic" in2="gray" mode="multiply" result="blended"/>
+            <feComposite in="blended" in2="SourceGraphic" operator="in"/>
+          </filter>
+          <!-- Heavier texture for cork -->
+          <filter id="wcCork" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.80" numOctaves="5" stitchTiles="stitch" result="noise"/>
+            <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+            <feBlend in="SourceGraphic" in2="gray" mode="multiply" result="blended"/>
+            <feComposite in="blended" in2="SourceGraphic" operator="in"/>
+          </filter>
+          <filter id="blur2"><feGaussianBlur stdDeviation="2.5"/></filter>
+          <filter id="blur4"><feGaussianBlur stdDeviation="4"/></filter>
+          <filter id="blur1"><feGaussianBlur stdDeviation="1"/></filter>
+
+          <!-- ── JAR GLASS gradients ── -->
+          <!-- Horizontal: strong teal edges, white/transparent centre -->
+          <linearGradient id="glassHoriz" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#4a8fa8" stop-opacity="0.82"/>
+            <stop offset="10%"  stop-color="#6aaec4" stop-opacity="0.58"/>
+            <stop offset="22%"  stop-color="#a8d4e4" stop-opacity="0.30"/>
+            <stop offset="38%"  stop-color="#e8f6fa" stop-opacity="0.08"/>
+            <stop offset="50%"  stop-color="#ffffff"  stop-opacity="0.04"/>
+            <stop offset="62%"  stop-color="#e0f0f8" stop-opacity="0.10"/>
+            <stop offset="78%"  stop-color="#90c4d8" stop-opacity="0.32"/>
+            <stop offset="90%"  stop-color="#5898b4" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#3a7a98" stop-opacity="0.78"/>
+          </linearGradient>
+          <!-- Vertical: slightly darker top/bottom -->
+          <linearGradient id="glassVert" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%"   stop-color="#4a8898" stop-opacity="0.25"/>
+            <stop offset="8%"   stop-color="#80b8cc" stop-opacity="0.12"/>
+            <stop offset="85%"  stop-color="#80b0c8" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="#3a7090" stop-opacity="0.40"/>
+          </linearGradient>
+          <!-- Base glass tint — pale blue-green for the glass material -->
+          <radialGradient id="glassTint" cx="50%" cy="50%" r="55%">
+            <stop offset="0%"   stop-color="#d8eff8" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#5898b4" stop-opacity="0.35"/>
+          </radialGradient>
+          <!-- White centre glow — reduced, soft -->
+          <radialGradient id="whiteGlow" cx="48%" cy="48%" r="44%">
+            <stop offset="0%"   stop-color="white" stop-opacity="0.28"/>
+            <stop offset="55%"  stop-color="white" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="white" stop-opacity="0"/>
+          </radialGradient>
+          <!-- Left edge dark teal strip -->
+          <linearGradient id="leftEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"  stop-color="#2a6878" stop-opacity="0.70"/>
+            <stop offset="100%" stop-color="#2a6878" stop-opacity="0"/>
+          </linearGradient>
+          <!-- Right edge dark teal strip -->
+          <linearGradient id="rightEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"  stop-color="#2a6878" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#2a6878" stop-opacity="0.65"/>
+          </linearGradient>
+          <!-- Bottom inside glow (darker teal pool at base) -->
+          <radialGradient id="bottomPool" cx="50%" cy="100%" r="55%">
+            <stop offset="0%"   stop-color="#3a7890" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#3a7890" stop-opacity="0"/>
+          </radialGradient>
+
+          <!-- ── CORK gradients — tapered plug style ── -->
+          <!-- Main cork body: horizontal light-centre to dark-sides -->
+          <linearGradient id="corkBody" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#8a5c28"/>
+            <stop offset="12%"  stop-color="#b8884a"/>
+            <stop offset="30%"  stop-color="#d4aa6c"/>
+            <stop offset="48%"  stop-color="#e0bc80"/>
+            <stop offset="65%"  stop-color="#cfa060"/>
+            <stop offset="82%"  stop-color="#a87238"/>
+            <stop offset="100%" stop-color="#7a4818"/>
+          </linearGradient>
+          <!-- Vertical shading: slightly darker bottom -->
+          <linearGradient id="corkVert" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%"   stop-color="#e8cc90" stop-opacity="0.30"/>
+            <stop offset="40%"  stop-color="transparent"/>
+            <stop offset="100%" stop-color="#5a3010" stop-opacity="0.35"/>
+          </linearGradient>
+          <!-- Top face of cork (flat top ellipse): warm tan -->
+          <radialGradient id="corkTop" cx="42%" cy="38%" r="62%">
+            <stop offset="0%"   stop-color="#e8cc8a"/>
+            <stop offset="55%"  stop-color="#c8984c"/>
+            <stop offset="100%" stop-color="#9a6828"/>
+          </radialGradient>
+          <!-- Edge shadow for sides of trapezoid -->
+          <linearGradient id="corkEdgeL" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#5a3010" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#5a3010" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="corkEdgeR" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#5a3010" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#5a3010" stop-opacity="0.50"/>
+          </linearGradient>
+
+          <!-- ── Clip paths ── -->
+          <!-- Full jar body clip (for confining layers to jar shape) -->
+          <clipPath id="bodyClip">
+            <!-- Shoulder path + body rect approximated as a rounded rect -->
+            <path d="
+              M 70,153
+              Q 70,155 68,160
+              C 55,175 22,192 20,210
+              L 18,510
+              Q 18,528 36,530
+              L 184,530
+              Q 202,530 202,510
+              L 200,210
+              C 198,192 165,175 152,160
+              Q 150,155 150,153
+              Z
+            "/>
+          </clipPath>
+          <!-- Stars clip — just the inner body area -->
+          <clipPath id="jarInteriorClip">
+            <rect x="22" y="198" width="176" height="320" rx="18" ry="18"/>
+          </clipPath>
+          <!-- Clips the cork so its bottom disappears inside the neck -->
+          <clipPath id="neckClip">
+            <rect x="0" y="0" width="220" height="106"/>
+          </clipPath>
+        </defs>
+
+        <!-- ═══════════════════════════════════════════════
+             CORK GROUP — tapered plug style (wide top, narrows into neck)
+             ViewBox coords: neck opening at y≈106, glass rim at y≈108
+             Cork sits y=10..118: top face y=10, body y=10..108, plug y=88..118
+        ═══════════════════════════════════════════════ -->
+        <g id="corkGroup" clip-path="url(#neckClip)">
+
+          <!-- ── CORK BODY — shorter trapezoid, bottom narrows to fit snugly inside neck ──
+               At rest (translate 0,18): top face y=36, visible bottom y=90
+               Neck inner wall: x≈76..144, starts at screen-y=106
+               translate(0,18) means cork coords y=88 → screen y=106 (rim of neck)
+               So the bottom of the cork (y=88 in cork coords) sits right at the neck rim,
+               and anything below that is clipped by the glass neck drawn on top.
+          -->
+          <!-- Shadow cast by cork onto neck interior -->
+          <ellipse cx="110" cy="92" rx="36" ry="5"
+                   fill="rgba(0,0,0,0.22)" filter="url(#blur2)"/>
+
+          <!-- Main tapered body: top x=65..155, bottom x=78..142, height=70px -->
+          <path d="M 65,20 L 155,20 L 142,90 L 78,90 Z"
+                fill="url(#corkBody)"/>
+          <path d="M 65,20 L 155,20 L 142,90 L 78,90 Z"
+                fill="url(#corkBody)" filter="url(#wcCork)" opacity="0.70"/>
+          <path d="M 65,20 L 155,20 L 142,90 L 78,90 Z"
+                fill="url(#corkVert)"/>
+
+          <!-- Side shadows -->
+          <path d="M 65,20 L 85,20 L 83,90 L 78,90 Z"
+                fill="url(#corkEdgeL)" filter="url(#blur1)"/>
+          <path d="M 135,20 L 155,20 L 142,90 L 137,90 Z"
+                fill="url(#corkEdgeR)" filter="url(#blur1)"/>
+
+          <!-- Grain lines -->
+          <line x1="67"  y1="30" x2="153" y2="30" stroke="rgba(70,35,8,0.20)" stroke-width="0.9"/>
+          <line x1="67"  y1="40" x2="152" y2="40" stroke="rgba(70,35,8,0.16)" stroke-width="0.8"/>
+          <line x1="68"  y1="50" x2="151" y2="50" stroke="rgba(70,35,8,0.18)" stroke-width="0.9"/>
+          <line x1="68"  y1="60" x2="150" y2="60" stroke="rgba(70,35,8,0.14)" stroke-width="0.8"/>
+          <line x1="69"  y1="70" x2="149" y2="70" stroke="rgba(70,35,8,0.16)" stroke-width="0.9"/>
+          <line x1="70"  y1="80" x2="148" y2="80" stroke="rgba(70,35,8,0.14)" stroke-width="0.8"/>
+
+          <!-- Pore blobs -->
+          <circle cx="82"  cy="28" r="2.5" fill="rgba(80,40,10,0.18)"/>
+          <circle cx="120" cy="36" r="2.8" fill="rgba(80,40,10,0.14)"/>
+          <circle cx="96"  cy="48" r="2"   fill="rgba(80,40,10,0.16)"/>
+          <circle cx="138" cy="55" r="2.2" fill="rgba(80,40,10,0.12)"/>
+          <circle cx="75"  cy="63" r="2"   fill="rgba(80,40,10,0.16)"/>
+          <circle cx="110" cy="70" r="2.8" fill="rgba(80,40,10,0.14)"/>
+          <circle cx="130" cy="80" r="2"   fill="rgba(80,40,10,0.15)"/>
+          <circle cx="88"  cy="84" r="2.2" fill="rgba(80,40,10,0.12)"/>
+          <circle cx="143" cy="40" r="2"   fill="rgba(80,40,10,0.14)"/>
+          <circle cx="100" cy="57" r="2"   fill="rgba(80,40,10,0.13)"/>
+          <circle cx="78"  cy="44" r="1.8" fill="rgba(80,40,10,0.12)"/>
+
+          <!-- Outline -->
+          <path d="M 65,20 L 155,20 L 142,90 L 78,90 Z"
+                fill="none" stroke="rgba(90,45,12,0.35)" stroke-width="1.4"/>
+
+          <!-- ── FLAT TOP FACE ── -->
+          <ellipse cx="110" cy="20" rx="46" ry="9"
+                   fill="url(#corkTop)"/>
+          <ellipse cx="110" cy="20" rx="46" ry="9"
+                   fill="url(#corkTop)" filter="url(#wcCork)" opacity="0.55"/>
+          <ellipse cx="100" cy="17" rx="20" ry="5"
+                   fill="white" fill-opacity="0.20" transform="rotate(-5,100,17)"/>
+          <ellipse cx="110" cy="20" rx="46" ry="9"
+                   fill="none" stroke="rgba(90,45,12,0.30)" stroke-width="1.2"/>
+        </g>
+
+        <!-- ═══════════════════════════════════════════════
+             GLASS JAR BODY
+        ═══════════════════════════════════════════════ -->
+
+        <!-- ── NECK / COLLAR (narrow cylindrical neck) ── -->
+        <!-- Dark compression ring where cork seats into neck — shows plug depth -->
+        <ellipse cx="110" cy="126" rx="34" ry="5"
+                 fill="rgba(40,18,4,0.55)" filter="url(#blur1)"/>
+        <!-- Outer shadow/glow around neck -->
+        <rect x="66" y="103" width="88" height="56" rx="10" ry="10"
+              fill="#5a9ab0" fill-opacity="0.22" filter="url(#blur2)"/>
+        <!-- Neck glass fill — teal sides, bright centre -->
+        <rect x="70" y="106" width="80" height="52" rx="8" ry="8"
+              fill="url(#glassHoriz)"/>
+        <rect x="70" y="106" width="80" height="52" rx="8" ry="8"
+              fill="url(#glassTint)" filter="url(#wc)" opacity="0.6"/>
+        <!-- Neck rim ring (glass lip at very top of neck) -->
+        <ellipse cx="110" cy="108" rx="42" ry="6"
+                 fill="#78b8d0" fill-opacity="0.30"/>
+        <ellipse cx="110" cy="108" rx="42" ry="6"
+                 fill="none" stroke="#4a88a0" stroke-width="1.5" stroke-opacity="0.55"/>
+
+        <!-- Neck bottom rim ring -->
+        <ellipse cx="110" cy="157" rx="42" ry="5"
+                 fill="#6aaac0" fill-opacity="0.35"/>
+        <ellipse cx="110" cy="157" rx="42" ry="5"
+                 fill="none" stroke="#4a88a0" stroke-width="1.2" stroke-opacity="0.40"/>
+        <!-- Neck left edge dark stripe -->
+        <rect x="70" y="106" width="14" height="52" rx="8" ry="8"
+              fill="rgba(40,90,110,0.45)" filter="url(#blur1)"/>
+        <!-- Neck right edge dark stripe -->
+        <rect x="136" y="106" width="14" height="52" rx="8" ry="8"
+              fill="rgba(40,90,110,0.40)" filter="url(#blur1)"/>
+        <!-- Neck centre highlight removed -->
+        <!-- Neck outline -->
+        <rect x="70" y="106" width="80" height="52" rx="8" ry="8"
+              fill="none" stroke="#4a88a0" stroke-width="1.8" stroke-opacity="0.45"/>
+
+        <!-- ── SHOULDER (tapers from neck width to body width) ── -->
+        <!-- Drawn as a path that curves outward -->
+        <path d="M 70,153 Q 68,165 22,196 L 198,196 Q 152,165 150,153 Z"
+              fill="#78b8cc" fill-opacity="0.38"/>
+        <path d="M 70,153 Q 68,165 22,196 L 198,196 Q 152,165 150,153 Z"
+              fill="url(#glassHoriz)" opacity="0.55"/>
+        <path d="M 70,153 Q 68,165 22,196 L 198,196 Q 152,165 150,153 Z"
+              fill="url(#glassTint)" filter="url(#wc)" opacity="0.5"/>
+        <!-- Shoulder outline -->
+        <path d="M 70,153 Q 68,165 22,196 L 198,196 Q 152,165 150,153 Z"
+              fill="none" stroke="#4a88a0" stroke-width="1.5" stroke-opacity="0.38"/>
+
+        <!-- ── BODY (wide apothecary jar, tall, heavily rounded corners) ── -->
+        <!-- Drop shadow behind jar -->
+        <rect x="12" y="192" width="196" height="330" rx="30" ry="30"
+              fill="#3a7890" fill-opacity="0.18" filter="url(#blur4)"/>
+
+        <!-- Base glass colour layer -->
+        <rect x="18" y="194" width="184" height="328" rx="26" ry="26"
+              fill="#c8e8f4" fill-opacity="0.35"/>
+        <rect x="18" y="194" width="184" height="328" rx="26" ry="26"
+              fill="#c8e8f4" fill-opacity="0.20" filter="url(#wc)"/>
+
+        <!-- Horizontal colour wash — strong teal at sides, white centre (main character of this jar) -->
+        <rect x="18" y="194" width="184" height="328" rx="26" ry="26"
+              fill="url(#glassHoriz)"/>
+        <!-- Vertical gradient (slightly darker top/bottom) -->
+        <rect x="18" y="194" width="184" height="328" rx="26" ry="26"
+              fill="url(#glassVert)"/>
+        <!-- Watercolour texture on glass -->
+        <rect x="18" y="194" width="184" height="328" rx="26" ry="26"
+              fill="url(#glassHoriz)" filter="url(#wc)" opacity="0.45"/>
+
+        <!-- LEFT dark teal edge wash (heavy, blurred inward) -->
+        <rect x="18" y="194" width="46" height="328" rx="26" ry="26"
+              fill="url(#leftEdge)" filter="url(#blur2)"/>
+        <!-- Additional left teal layer for richness -->
+        <ellipse cx="24" cy="358" rx="18" ry="150"
+                 fill="#2a7080" fill-opacity="0.38" filter="url(#blur2)"/>
+
+        <!-- RIGHT dark teal edge wash -->
+        <rect x="156" y="194" width="46" height="328" rx="26" ry="26"
+              fill="url(#rightEdge)" filter="url(#blur2)"/>
+        <!-- Additional right teal layer -->
+        <ellipse cx="196" cy="368" rx="16" ry="140"
+                 fill="#2a7080" fill-opacity="0.32" filter="url(#blur2)"/>
+
+        <!-- Bottom teal pool (darker at very base) -->
+        <rect x="18" y="460" width="184" height="62" rx="26" ry="26"
+              fill="url(#bottomPool)"/>
+        <ellipse cx="110" cy="522" rx="82" ry="18"
+                 fill="#2a6878" fill-opacity="0.40" filter="url(#blur2)"/>
+
+        <!-- White centre glow (soft, reduced) -->
+        <rect x="18" y="194" width="184" height="328" rx="26" ry="26"
+              fill="url(#whiteGlow)" opacity="0.7"/>
+
+        <!-- ── STARS (clipped to body interior) ── -->
+        <g id="starsInside" clip-path="url(#jarInteriorClip)"></g>
+
+        <!-- Glass tint overlay over stars — subtle -->
+        <rect x="22" y="340" width="176" height="178" rx="0" ry="0"
+              fill="url(#glassHoriz)" opacity="0.06" clip-path="url(#jarInteriorClip)"/>
+
+        <!-- Minimal left edge inner glint (very subtle) -->
+        <rect x="36" y="210" width="16" height="260" rx="8" ry="8"
+              fill="white" fill-opacity="0.10"/>
+
+        <!-- Jar body outline stroke -->
+        <rect x="18" y="194" width="184" height="328" rx="26" ry="26"
+              fill="none" stroke="#3a7a96" stroke-width="2.8" stroke-opacity="0.55"/>
+
+        <!-- Shoulder-to-body join seam line -->
+        <line x1="20" y1="196" x2="200" y2="196"
+              stroke="#4a88a0" stroke-width="1.0" stroke-opacity="0.30"/>
+      </svg>
+    </div>
+
+  </div>
+</div>
+
+<!-- Dark overlay (click to dismiss) -->
+<div class="overlay" id="overlay" onclick="resetBottle()"></div>
+
+<!-- Write A Star modal -->
+<div class="write-modal-backdrop" id="writeModalBackdrop" onclick="handleWriteBackdropClick(event)">
+  <div class="write-modal">
+    <button class="write-close-x" onclick="closeWriteModal()" aria-label="Close">✕</button>
+    <div class="write-modal-icon">✦</div>
+    <h3>Write A Star</h3>
+    <p class="write-modal-prompt">
+      Every act of kindness leaves a little more light in the world. Share a message of your own, something that touched your heart or a kindness you offered someone. Your words will be folded into a star and placed back into the jar, waiting like a quiet gift for whoever opens it next.
+    </p>
+    <textarea class="write-textarea" id="writeText"
+      maxlength="280"
+      placeholder="Write your kindness here… a small moment, a warm thought, or a gentle reminder for a stranger ✨"
+      oninput="updateWriteCount()"></textarea>
+    <p class="write-char-count"><span id="writeCount">0</span> / 280</p>
+    <div class="write-btn-row">
+      <button class="write-submit-btn" onclick="submitWriteStar()">✦ Submit</button>
+      <button class="write-cancel-btn" onclick="cancelWriteStar()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Star drop animation element -->
+<div id="writeDropStar"></div>
+
+<!-- Flying star — popped from bottle, floats to centre -->
+<!-- Message popup — star sits inside as first child so they're always centred together -->
+<div class="flying-star-container" id="flyingStarContainer">
+  <div id="flyingStarEl" style="display:none; width:90px; height:90px; margin-bottom: 12px;"></div>
+  <div class="kindness-message">
+    <p class="message-label">✦ your star says ✦</p>
+    <p class="message-text" id="messageText"></p>
+  </div>
+  <!-- Action buttons sit inside container so they're always centred with the message -->
+  <div class="btn-row" id="btnRow">
+    <button class="jar-btn btn-close" id="closeBtn" onclick="resetBottle()">✦ Close</button>
+    <button class="jar-btn btn-share" id="writeBtn" onclick="openWriteModal()">✦ Write A Star</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// 50 MESSAGES OF KINDNESS — edit these freely!
+// ============================================================
+const messages = [
+  // 1–10: Self-worth & showing up
+  "You are doing so much better than you think. Give yourself credit for showing up today.",
+  "The world is genuinely brighter because you are in it. Don't forget that.",
+  "Your kindness creates ripples you'll never fully see. Keep going.",
+  "It's okay to rest. Even stars need a moment to simply shine where they are.",
+  "You have survived every hard day so far. That's not nothing — that's everything.",
+  "Someone out there is grateful for a small thing you did and may never have told you.",
+  "You are not behind. You are exactly where your story needs you to be right now.",
+  "The way you love the people in your life is its own kind of magic.",
+  "Healing isn't linear, and neither is any life worth living. Be gentle with yourself.",
+  "You deserve the same grace and patience you so freely give to others.",
+  // 11–20: Worthiness & belonging
+  "There is no version of tomorrow that needs you to be anything other than you.",
+  "Your feelings are valid, your dreams are valid, and so are you.",
+  "Some days just getting dressed is an act of courage. That counts.",
+  "You've brought more light into someone's day without even knowing it.",
+  "The small joys you notice — a warm drink, a quiet moment — are a kind of wisdom.",
+  "You are not too much, and you are never too little. You are just right.",
+  "Whatever you are carrying right now, you don't have to carry it perfectly.",
+  "Your presence matters more than your productivity. You are worthy of belonging.",
+  "Be patient with yourself. Everything blooms in its own season.",
+  "The courage it takes to try again after a hard day is extraordinary. You have it.",
+  // 21–30: Connection & gentleness
+  "You are someone's safe harbour, even if they haven't said it out loud yet.",
+  "Softness is not weakness. Your gentleness is a quiet kind of strength.",
+  "Joy is allowed, even now. Especially now. You are allowed to feel good.",
+  "Whatever today looked like, you made it through. That is enough. You are enough.",
+  "Stars don't worry about being seen. They just shine. So do you.",
+  "You are allowed to take up space, have needs, and ask for help.",
+  "The fact that you care so deeply is one of the most beautiful things about you.",
+  "You don't have to earn rest. You are allowed to simply exist and breathe.",
+  "Every small act of kindness you give out comes back to you in ways you can't always see.",
+  "There is strength in your story, even in — especially in — the chapters that were hard.",
+  // 31–40: Hope & growth
+  "You are growing, even when it doesn't feel like it. Roots deepen before flowers bloom.",
+  "The best thing you can do today is be a little kinder to yourself than yesterday.",
+  "You are not your worst day, your worst thought, or your hardest season.",
+  "Something good is coming. You don't have to know what it is to trust that it will.",
+  "You have already overcome so much. Your resilience is real, even when you can't feel it.",
+  "It's okay to not have it all figured out. Most beautiful things unfold slowly.",
+  "Your sensitivity is not a flaw — it means you feel the world fully. That is a gift.",
+  "You are exactly the kind of person who makes the world a gentler place.",
+  "Let yourself be loved. You are worthy of every good thing that comes your way.",
+  "Today, just being you is more than enough.",
+  // 41–50: Encouragement & light
+  "The light you carry doesn't dim when you share it. Let it shine.",
+  "You matter more than you know, to more people than you realise.",
+  "It's okay to ask for what you need. That is not weakness — it is wisdom.",
+  "You are not alone in this, even when it feels that way. So many hearts are with you.",
+  "Even on the smallest, quietest days, you are doing something worth noticing.",
+  "You were made with intention and care. Your life has meaning and purpose.",
+  "Give yourself permission to be human — imperfect, growing, and wholly worthy of love.",
+  "The world needs your particular kind of magic. Please keep sharing it.",
+  "You are a rare and wonderful person. Someone is lucky to know you.",
+  "Whatever you're working toward — you're closer than you think. Keep going."
+];
+
+// ============================================================
+// Build starfield
+// ============================================================
+const starfield = document.getElementById('starfield');
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement('span');
+  s.style.left = Math.random() * 100 + '%';
+  s.style.top = Math.random() * 100 + '%';
+  s.style.setProperty('--dur', (2 + Math.random() * 4) + 's');
+  s.style.setProperty('--delay', (Math.random() * 5) + 's');
+  s.style.setProperty('--bright', (0.3 + Math.random() * 0.7).toFixed(2));
+  s.style.width = s.style.height = (1 + Math.random() * 2.5) + 'px';
+  starfield.appendChild(s);
+}
+
+// ============================================================
+// Build mini stars — FACETED LOW-POLY 3D style (like the reference image)
+// Each star has distinct triangular face polygons in light/mid/dark shades
+// Jar interior: x 16..184 (w=168), y 117..477 (h=360)
+// Fill bottom half: y ~300 down to 472
+// ============================================================
+const STAR_COLORS = [
+  { light: '#ffd6d6', mid: '#f4a0a0', dark: '#d97878' }, // pastel rose
+  { light: '#ffdfc4', mid: '#f4b88a', dark: '#d99060' }, // pastel peach
+  { light: '#fff4b0', mid: '#f5e070', dark: '#d4bc40' }, // pastel yellow
+  { light: '#d4f4b0', mid: '#a8e078', dark: '#80c050' }, // pastel lime
+  { light: '#b8f0e0', mid: '#80d8c0', dark: '#58b8a0' }, // pastel mint
+  { light: '#b8e8f8', mid: '#80c8f0', dark: '#58a8d8' }, // pastel sky
+  { light: '#c4d4ff', mid: '#96b0f4', dark: '#7090d8' }, // pastel periwinkle
+  { light: '#e0c4f8', mid: '#c094f0', dark: '#a070d0' }, // pastel lavender
+  { light: '#ffc8e8', mid: '#f498cc', dark: '#d870a8' }, // pastel pink
+  { light: '#c8f0f0', mid: '#8ed8d8', dark: '#60b8b8' }, // pastel teal
+  { light: '#f8d4f0', mid: '#e8a8e0', dark: '#c880c0' }, // pastel lilac
+  { light: '#ffecc8', mid: '#f8d090', dark: '#e0b060' }, // pastel butter
+];
+
+const ns = 'http://www.w3.org/2000/svg';
+const svgEl = document.querySelector('.jar-svg-wrap svg');
+const svgDefs = svgEl.querySelector('defs');
+const starsGroup = document.getElementById('starsInside');
+
+// Add a drop-shadow filter for the stars
+svgDefs.insertAdjacentHTML('beforeend', `
+  <filter id="starShadow" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="1.5" dy="2.5" stdDeviation="2" flood-color="rgba(0,0,0,0.35)"/>
+  </filter>`);
+
+// ----------------------------------------------------------------
+// Compute a 5-point star's 10 vertices (tips + inner points)
+// centred at 0,0, tip pointing up
+// ----------------------------------------------------------------
+function starPoints(outerR, innerR) {
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const angle = (i * Math.PI / 5) - Math.PI / 2;
+    const r = (i % 2 === 0) ? outerR : innerR;
+    pts.push([r * Math.cos(angle), r * Math.sin(angle)]);
+  }
+  return pts; // [tip0, inner0, tip1, inner1, ... tip4, inner4]
+}
+
+// ----------------------------------------------------------------
+// Build a SOFTLY-SHADED star — just 3 zones (light tip tops, mid body,
+// darker lower/inner area). Much less faceted, more smooth & pastel.
+// ----------------------------------------------------------------
+function buildFacetedStar(cx, cy, outerR, innerR, col, rotDeg, uid) {
+  const pts = starPoints(outerR, innerR);
+
+  // Classic star: gently rounded tips, straight sides
+  function puffyPath() {
+    const n = pts.length;
+    let d = '';
+    for (let i = 0; i < n; i++) {
+      const cur  = pts[i];
+      const next = pts[(i + 1) % n];
+      const isTip = (i % 2 === 0);
+      if (i === 0) d += `M ${cur[0].toFixed(2)},${cur[1].toFixed(2)} `;
+
+      if (isTip) {
+        // Gently rounded tip
+        const r = 0.28;
+        const c1x = (cur[0]  * (1 - r)).toFixed(2);
+        const c1y = (cur[1]  * (1 - r)).toFixed(2);
+        const c2x = (next[0] * (1 - r * 0.5) + cur[0] * (r * 0.5)).toFixed(2);
+        const c2y = (next[1] * (1 - r * 0.5) + cur[1] * (r * 0.5)).toFixed(2);
+        d += `C ${c1x},${c1y} ${c2x},${c2y} ${next[0].toFixed(2)},${next[1].toFixed(2)} `;
+      } else {
+        // Straight sides
+        d += `L ${next[0].toFixed(2)},${next[1].toFixed(2)} `;
+      }
+    }
+    return d + 'Z';
+  }
+
+  const path = puffyPath();
+  let paths = '';
+
+  // Flat base body only — no lighting or reflections
+  paths += `<path d="${path}" fill="${col.mid}"/>`;
+
+  // Outline stroke
+  paths += `<path d="${path}" fill="none" stroke="${col.dark}" stroke-width="0.5" stroke-opacity="0.18"/>`;
+
+  return `<g transform="rotate(${rotDeg})" filter="url(#starShadow)">${paths}</g>`;
+}
+
+function starOutlinePath(pts) {
+  return 'M ' + pts.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' L ') + ' Z';
+}
+
+// ----------------------------------------------------------------
+// Build a SIDE-PROFILE star — the plump lens shape you see when a
+// paper lucky star is viewed from the side. Looks like a fat pill
+// with subtle ridges where the star's five points pinch the equator.
+// scaleX already applied externally — geometry is at normal width here,
+// the outer g's scale(scaleX,1) squishes it into the side view.
+// ----------------------------------------------------------------
+function buildSideProfile(outerR, col, uid) {
+  const R  = outerR;       // half-height of the lens
+  const W  = outerR * 1.1; // half-width (slightly wider than tall = plump)
+
+  // Main lens body: two arcs — top and bottom bezier humps
+  const body = `M ${(-W).toFixed(1)},0
+    C ${(-W).toFixed(1)},${(-R*1.05).toFixed(1)} ${W.toFixed(1)},${(-R*1.05).toFixed(1)} ${W.toFixed(1)},0
+    C ${W.toFixed(1)},${(R*1.05).toFixed(1)} ${(-W).toFixed(1)},${(R*1.05).toFixed(1)} ${(-W).toFixed(1)},0 Z`;
+
+  // 5 subtle equatorial pinch-marks where star tips meet the equator
+  // These appear as very slight indentations on the silhouette edge
+  const pinches = [];
+  for (let i = 0; i < 5; i++) {
+    const angle = (i * 2 * Math.PI / 5) - Math.PI / 2;
+    const px = (Math.cos(angle) * W * 0.92).toFixed(1);
+    const py = (Math.sin(angle) * R * 0.18).toFixed(1); // very small vertical
+    pinches.push({ px, py, angle });
+  }
+
+  let paths = '';
+
+  // Drop shadow
+  paths += `<path d="${body}" fill="${col.dark}" fill-opacity="0.20" transform="translate(1.5,2.5)"/>`;
+
+  // Base mid-colour body
+  paths += `<path d="${body}" fill="${col.mid}"/>`;
+
+  // Top highlight arc — lighter zone across upper half
+  const hiArc = `M ${(-W*0.85).toFixed(1)},${(-R*0.12).toFixed(1)}
+    C ${(-W*0.5).toFixed(1)},${(-R*0.95).toFixed(1)} ${(W*0.5).toFixed(1)},${(-R*0.95).toFixed(1)} ${(W*0.85).toFixed(1)},${(-R*0.12).toFixed(1)}
+    C ${(W*0.4).toFixed(1)},${(-R*0.25).toFixed(1)} ${(-W*0.4).toFixed(1)},${(-R*0.25).toFixed(1)} ${(-W*0.85).toFixed(1)},${(-R*0.12).toFixed(1)} Z`;
+  paths += `<path d="${hiArc}" fill="${col.light}" fill-opacity="0.75"/>`;
+
+  // Bottom shadow arc — darker zone across lower half
+  const shArc = `M ${(-W*0.8).toFixed(1)},${(R*0.15).toFixed(1)}
+    C ${(-W*0.4).toFixed(1)},${(R*0.30).toFixed(1)} ${(W*0.4).toFixed(1)},${(R*0.30).toFixed(1)} ${(W*0.8).toFixed(1)},${(R*0.15).toFixed(1)}
+    C ${(W*0.5).toFixed(1)},${(R*1.05).toFixed(1)} ${(-W*0.5).toFixed(1)},${(R*1.05).toFixed(1)} ${(-W*0.8).toFixed(1)},${(R*0.15).toFixed(1)} Z`;
+  paths += `<path d="${shArc}" fill="${col.dark}" fill-opacity="0.22"/>`;
+
+  // Subtle equatorial ridge lines (5 soft lines from centre to edge)
+  for (const { px, py } of pinches) {
+    paths += `<line x1="0" y1="0" x2="${px}" y2="${py}" stroke="${col.dark}" stroke-width="0.6" stroke-opacity="0.18"/>`;
+  }
+
+  // Outline
+  paths += `<path d="${body}" fill="none" stroke="${col.dark}" stroke-width="0.5" stroke-opacity="0.25"/>`;
+
+  // White specular glint — top-left
+  paths += `<ellipse cx="${(-W*0.22).toFixed(1)}" cy="${(-R*0.42).toFixed(1)}"
+    rx="${(W*0.28).toFixed(1)}" ry="${(R*0.18).toFixed(1)}"
+    fill="white" fill-opacity="0.55" transform="rotate(-15,${(-W*0.22).toFixed(1)},${(-R*0.42).toFixed(1)})"/>`;
+
+  return `<g filter="url(#starShadow)">${paths}</g>`;
+}
+
+// ----------------------------------------------------------------
+// Layout: all face-front, uniform size, heavily overlapping
+// ----------------------------------------------------------------
+const JAR_LEFT  = 28;
+const JAR_RIGHT = 192;
+const FILL_TOP  = 360;
+const FILL_BOT  = 516;
+
+const OUTER_R = 17;
+const INNER_R = 8;
+
+// Step smaller than radius so stars heavily overlap
+const ROW_H = 19;
+const COL_W = 21;
+const centres = [];
+let rowIdx = 0;
+
+for (let y = FILL_BOT; y >= FILL_TOP; y -= ROW_H) {
+  const distFromMid = Math.abs(y - (198 + 164));
+  const cornerR = 19;
+  const halfH = 164;
+  let xInset = 4;
+  if (distFromMid > halfH - cornerR) {
+    const dy = distFromMid - (halfH - cornerR);
+    xInset = cornerR - Math.sqrt(Math.max(0, cornerR * cornerR - dy * dy));
+  }
+  const left  = JAR_LEFT  + xInset + 2;
+  const right = JAR_RIGHT - xInset - 2;
+  const offset = (rowIdx % 2) ? COL_W * 0.5 : 0;
+  for (let x = left + offset; x <= right; x += COL_W) {
+    const jx = (Math.random() - 0.5) * 6;
+    const jy = (Math.random() - 0.5) * 5;
+    centres.push({ x: x + jx, y: y + jy });
+  }
+  rowIdx++;
+}
+
+// Draw bottom rows first so upper stars layer on top
+centres.sort((a, b) => b.y - a.y);
+
+centres.forEach((c, i) => {
+  const col    = STAR_COLORS[i % STAR_COLORS.length];
+  const rotDeg = Math.floor(Math.random() * 360);
+  const dur    = (0.25 + Math.random() * 0.30).toFixed(2);
+  const delay  = (Math.random() * 0.25).toFixed(2);
+  const uid    = 'fs' + i;
+
+  const g = document.createElementNS(ns, 'g');
+  g.setAttribute('class', 'mini-star-g');
+  g.dataset.bx    = c.x.toFixed(2);
+  g.dataset.by    = c.y.toFixed(2);
+  g.dataset.rot   = rotDeg;
+  g.dataset.sxBase = '1';
+  // Gentle idle drift: CSS vars hold absolute SVG positions (px = SVG units here)
+  // --ax/--ay = start pos, --bx2/--by2 = end pos (base + tiny drift)
+  const driftDur   = (2.5 + Math.random() * 3).toFixed(2);
+  const driftDelay = (Math.random() * 4).toFixed(2);
+  const ddx = ((Math.random() - 0.5) * 3).toFixed(1);  // ±1.5 SVG unit drift
+  const ddy = ((Math.random() - 0.5) * 3).toFixed(1);
+  const rotB = (rotDeg + (Math.random() - 0.5) * 8).toFixed(1);
+  g.style.setProperty('--drift-dur',   driftDur + 's');
+  g.style.setProperty('--drift-delay', driftDelay + 's');
+  g.style.setProperty('--ax',   c.x.toFixed(2) + 'px');
+  g.style.setProperty('--ay',   c.y.toFixed(2) + 'px');
+  g.style.setProperty('--bx2',  (c.x + parseFloat(ddx)).toFixed(2) + 'px');
+  g.style.setProperty('--by2',  (c.y + parseFloat(ddy)).toFixed(2) + 'px');
+  g.style.setProperty('--rot-a', rotDeg + 'deg');
+  g.style.setProperty('--rot-b', rotB + 'deg');
+  // NO transform attribute — CSS animation handles positioning entirely
+  g.innerHTML = buildFacetedStar(c.x, c.y, OUTER_R, INNER_R, col, rotDeg, uid);
+  starsGroup.appendChild(g);
+});
+
+// Declare starEls here so it exists before initStarPhysics is called
+const starEls = [];
+
+// Initialise physics state after all stars are in the DOM
+initStarPhysics();
+
+// ============================================================
+// Interaction logic + physics-driven star movement
+// ============================================================
+let isAnimating = false;
+
+// ── Bottle shake curve ──────────────────────────────────────
+// Returns the bottle's rotation angle (deg) at normalised time t ∈ [0,1]
+// Mirrors the CSS @keyframes shake keyframes exactly so we can sample it in JS
+const SHAKE_KF = [
+  { t: 0.00, r:  0,    x:  0   },
+  { t: 0.12, r: -4,    x: -3   },
+  { t: 0.25, r:  4,    x:  3   },
+  { t: 0.38, r: -3.5,  x: -2.5 },
+  { t: 0.50, r:  3,    x:  2   },
+  { t: 0.62, r: -2,    x: -1.5 },
+  { t: 0.74, r:  1.5,  x:  1   },
+  { t: 0.85, r: -1,    x: -0.5 },
+  { t: 0.93, r:  0.5,  x:  0.5 },
+  { t: 1.00, r:  0,    x:  0   },
+];
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+
+function sampleShake(t) {
+  // clamp
+  t = Math.max(0, Math.min(1, t));
+  for (let i = 1; i < SHAKE_KF.length; i++) {
+    if (t <= SHAKE_KF[i].t) {
+      const prev = SHAKE_KF[i - 1];
+      const next = SHAKE_KF[i];
+      const local = (t - prev.t) / (next.t - prev.t);
+      return {
+        r: lerp(prev.r, next.r, local),
+        x: lerp(prev.x, next.x, local)
+      };
+    }
+  }
+  return { r: 0, x: 0 };
+}
+
+// ── Per-star physics state ─────────────────────────────────
+
+function initStarPhysics() {
+  starEls.length = 0;
+  document.querySelectorAll('.mini-star-g').forEach(el => {
+    const bx  = parseFloat(el.dataset.bx)  || 0;
+    const by  = parseFloat(el.dataset.by)  || 0;
+    const rot = parseFloat(el.dataset.rot) || 0;
+    starEls.push({
+      el,
+      bx, by,
+      baseRot: rot,
+      curRot:  rot,
+      velRot:  0,
+      dx: 0, dy: 0,
+      velX: 0, velY: 0,
+      targetDx: 0, targetDy: 0, targetRot: rot,
+      phase: 'settle',
+      mass:     0.5 + Math.random() * 0.8,
+      friction: 0.80 + Math.random() * 0.10,
+    });
+  });
+}
+
+// ── RAF loop ───────────────────────────────────────────────
+let rafId = null;
+const SHAKE_DURATION = 1600;
+
+function applyStarTransforms() {
+  starEls.forEach(s => {
+    const tx = (s.bx + s.dx).toFixed(2);
+    const ty = (s.by + s.dy).toFixed(2);
+    s.el.style.transform = `translate(${tx}px, ${ty}px) rotate(${s.curRot.toFixed(2)}deg)`;
+  });
+}
+
+// Natural slow sway: each star gets a random target displacement,
+// then a spring pulls it there gently, then back to rest.
+// Feels like objects in a jar shifting lazily when disturbed.
+function startStarPhysics() {
+  if (rafId) cancelAnimationFrame(rafId);
+
+  // Assign each star a unique lazy target offset (the "resting lean" from the shake)
+  starEls.forEach(s => {
+    const angle   = Math.random() * Math.PI * 2;
+    const reach   = 2.5 + Math.random() * 3.5;   // 2.5–6 SVG units max lean
+    s.targetDx    = Math.cos(angle) * reach * (1 / s.mass);
+    s.targetDy    = Math.sin(angle) * reach * 0.55 * (1 / s.mass);
+    s.targetRot   = s.baseRot + (Math.random() - 0.5) * 10 * (1 / s.mass);
+    s.phase       = 'lean';   // lean toward target, then settle back
+  });
+
+  rafId = requestAnimationFrame(tickStarPhysics);
+}
+
+function tickStarPhysics() {
+  // Slow, viscous spring — stiffness & damping tuned for lazy organic motion
+  const STIFFNESS = 0.028;   // low = slow to reach target
+  const DAMPING   = 0.88;    // high = smooth, not bouncy
+
+  let anyMoving = false;
+
+  starEls.forEach(s => {
+    const tDx  = s.phase === 'lean' ? s.targetDx  : 0;
+    const tDy  = s.phase === 'lean' ? s.targetDy  : 0;
+    const tRot = s.phase === 'lean' ? s.targetRot : s.baseRot;
+
+    // Spring force toward target
+    s.velX   += (tDx  - s.dx)     * STIFFNESS;
+    s.velY   += (tDy  - s.dy)     * STIFFNESS;
+    s.velRot += (tRot - s.curRot) * STIFFNESS;
+
+    // Viscous damping
+    s.velX   *= DAMPING;
+    s.velY   *= DAMPING;
+    s.velRot *= DAMPING;
+
+    // Integrate
+    s.dx     += s.velX;
+    s.dy     += s.velY;
+    s.curRot += s.velRot;
+
+    // Check if close enough to target to switch phase
+    const atTarget = Math.abs(s.dx - tDx) < 0.3 &&
+                     Math.abs(s.dy - tDy) < 0.3 &&
+                     Math.abs(s.velX) < 0.04 && Math.abs(s.velY) < 0.04;
+
+    if (atTarget && s.phase === 'lean') {
+      s.phase = 'settle'; // now spring back to rest
+    }
+
+    if (Math.abs(s.velX) > 0.005 || Math.abs(s.velY) > 0.005 ||
+        Math.abs(s.velRot) > 0.005 || !atTarget) {
+      anyMoving = true;
+    }
+  });
+
+  applyStarTransforms();
+
+  if (anyMoving) {
+    rafId = requestAnimationFrame(tickStarPhysics);
+  } else {
+    settleStars();
+  }
+}
+
+function settleStars() {
+  // Spring back to rest with gentle damping
+  const SPRING   = 0.06;
+  const FRICTION = 0.80;
+
+  function settleTick() {
+    let allDone = true;
+
+    starEls.forEach(s => {
+      s.velRot += (s.baseRot - s.curRot) * SPRING;
+      s.velX   += -s.dx * SPRING;
+      s.velY   += -s.dy * SPRING;
+
+      s.velRot *= FRICTION;
+      s.velX   *= FRICTION;
+      s.velY   *= FRICTION;
+
+      s.curRot += s.velRot;
+      s.dx     += s.velX;
+      s.dy     += s.velY;
+
+      if (Math.abs(s.velRot) > 0.01 || Math.abs(s.velX) > 0.01 || Math.abs(s.velY) > 0.01) {
+        allDone = false;
+      }
+    });
+
+    applyStarTransforms();
+
+    if (!allDone) {
+      requestAnimationFrame(settleTick);
+    } else {
+      // Snap exactly to resting position and hold still (CSS drift stays paused)
+      starEls.forEach(s => {
+        s.curRot = s.baseRot; s.dx = 0; s.dy = 0;
+        s.velRot = 0; s.velX = 0; s.velY = 0;
+        // Keep inline style set so CSS drift animation stays overridden
+        s.el.style.transform = `translate(${s.bx.toFixed(1)}px, ${s.by.toFixed(1)}px) rotate(${s.baseRot.toFixed(1)}deg)`;
+      });
+    }
+  }
+
+  requestAnimationFrame(settleTick);
+}
+
+// ── Cork JS animation ─────────────────────────────────────
+// Cork state: dy = vertical offset (px up = negative), rot = rotation (deg)
+const corkState = { dy: 0, rot: 0, velDy: 0, velRot: 0 };
+
+function setCorkTransform() {
+  const el = document.getElementById('corkGroup');
+  const totalDy = (51 + corkState.dy).toFixed(2);
+  el.style.transform = `translate(0px, ${totalDy}px) rotate(${corkState.rot.toFixed(2)}deg)`;
+}
+
+// Animate cork popping off: wiggle, resistance, then pop up and arc away
+function animateCorkPop(onDone) {
+  const STEPS = [
+    // [targetDy, targetRot, duration_ms, easing] — wiggle phase
+    { dy: -4,  rot:  3,  dur: 120, ease: 'in'  },   // tug up-right
+    { dy: -2,  rot: -2,  dur: 100, ease: 'out' },   // bounce back
+    { dy: -6,  rot:  4,  dur: 130, ease: 'in'  },   // tug harder
+    { dy: -3,  rot: -3,  dur: 100, ease: 'out' },   // bounce
+    // pop phase — cork shoots up and tilts
+    { dy: -115, rot: -28, dur: 350, ease: 'pop' },  // fast upward arc — fully clears neck
+    { dy: -168, rot: -42, dur: 230, ease: 'coast' }, // slow coast at top
+  ];
+
+  let stepIdx = 0;
+  let stepStart = performance.now();
+  let fromDy = 0, fromRot = 0;
+
+  function easeFn(t, type) {
+    if (type === 'in')    return t * t;
+    if (type === 'out')   return 1 - (1 - t) * (1 - t);
+    if (type === 'pop')   return 1 - Math.pow(1 - t, 3);   // cubic ease-out (fast start)
+    if (type === 'coast') return t * (2 - t);               // ease-out
+    return t;
+  }
+
+  function tick(now) {
+    const step = STEPS[stepIdx];
+    const elapsed = now - stepStart;
+    const rawT = Math.min(elapsed / step.dur, 1);
+    const t = easeFn(rawT, step.ease);
+
+    corkState.dy  = fromDy  + (step.dy  - fromDy)  * t;
+    corkState.rot = fromRot + (step.rot - fromRot) * t;
+    setCorkTransform();
+
+    if (rawT < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      corkState.dy  = step.dy;
+      corkState.rot = step.rot;
+      stepIdx++;
+      if (stepIdx < STEPS.length) {
+        fromDy  = corkState.dy;
+        fromRot = corkState.rot;
+        stepStart = performance.now();
+        requestAnimationFrame(tick);
+      } else {
+        if (onDone) onDone();
+      }
+    }
+  }
+
+  fromDy  = corkState.dy;
+  fromRot = corkState.rot;
+  stepStart = performance.now();
+  requestAnimationFrame(tick);
+}
+
+// Animate cork plugging back in: drop from position, overshoot, settle
+function animateCorkReturn(onDone) {
+  // Cork falls from wherever it is back to home (dy=0, rot=0)
+  // Using a spring simulation so it seats naturally with a tiny bounce
+  const TARGET_DY  = 0;
+  const TARGET_ROT = 0;
+  const SPRING     = 0.08;   // spring stiffness
+  const DAMPING    = 0.72;   // damping (lower = more bouncy)
+
+  corkState.velDy  = 0;
+  corkState.velRot = 0;
+
+  // First: quick drop toward neck (gravity-like arc)
+  const dropSteps = [
+    { dy: corkState.dy * 0.5, rot: corkState.rot * 0.4, dur: 180, ease: 'in' },
+    { dy: 18,  rot: 4,  dur: 220, ease: 'in'  },  // plunge past 50% seat
+    { dy: -7,  rot: -3, dur: 130, ease: 'out' },  // bounce up
+    { dy: 4,   rot: 1,  dur: 110, ease: 'out' },  // settle
+    { dy: 0,   rot: 0,  dur: 130, ease: 'out' },  // 50% plugged in — flush, no gap
+  ];
+
+  let stepIdx = 0;
+  let stepStart = performance.now();
+  let fromDy = corkState.dy, fromRot = corkState.rot;
+
+  function easeFn(t, type) {
+    if (type === 'in')  return t * t * t;
+    if (type === 'out') return 1 - Math.pow(1 - t, 2);
+    return t;
+  }
+
+  function tick(now) {
+    const step = dropSteps[stepIdx];
+    const elapsed = now - stepStart;
+    const rawT = Math.min(elapsed / step.dur, 1);
+    const t = easeFn(rawT, step.ease);
+
+    corkState.dy  = fromDy  + (step.dy  - fromDy)  * t;
+    corkState.rot = fromRot + (step.rot - fromRot) * t;
+    setCorkTransform();
+
+    if (rawT < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      corkState.dy  = step.dy;
+      corkState.rot = step.rot;
+      stepIdx++;
+      if (stepIdx < dropSteps.length) {
+        fromDy  = corkState.dy;
+        fromRot = corkState.rot;
+        stepStart = performance.now();
+        requestAnimationFrame(tick);
+      } else {
+        // Snap to plugged-in position
+        corkState.dy = 0; corkState.rot = 0;
+        setCorkTransform();
+        if (onDone) onDone();
+      }
+    }
+  }
+
+  stepStart = performance.now();
+  requestAnimationFrame(tick);
+}
+
+// ── Bottle click handler ───────────────────────────────────
+function onBottleClick() {
+  if (isAnimating) return;
+  isAnimating = true;
+
+  const wrapper = document.getElementById('bottleWrapper');
+  const prompt  = document.getElementById('prompt');
+
+  wrapper.classList.remove('idle-hint');
+  prompt.style.opacity = '0';
+
+  // Shake bottle + give stars a nudge simultaneously
+  wrapper.classList.add('shaking');
+  startStarPhysics();
+
+  // After shake settles, pop the cork
+  setTimeout(() => {
+    wrapper.classList.remove('shaking');
+
+    animateCorkPop(() => {
+      // Cork is off — launch star from bottle mouth
+      spawnParticles();
+      launchFlyingStar();
+
+      setTimeout(() => {
+        document.getElementById('overlay').classList.add('show');
+
+        const msg = messages[Math.floor(Math.random() * messages.length)];
+        document.getElementById('messageText').textContent = msg;
+
+        document.getElementById('flyingStarContainer').classList.add('show');
+        document.getElementById('btnRow').classList.add('show');
+        isAnimating = false;
+      }, 750);
+    });
+
+  }, 1650);
+}
+
+function resetBottle() {
+  document.getElementById('flyingStarContainer').classList.remove('show');
+  document.getElementById('overlay').classList.remove('show');
+  document.getElementById('btnRow').classList.remove('show');
+  hideFlyingStar();
+
+  // Plug cork back in naturally
+  animateCorkReturn(() => {
+    // Re-enable gentle CSS drift now that we're back to idle
+    starEls.forEach(s => {
+      s.el.style.transform = ''; // clear inline style → CSS drift animation takes over
+    });
+
+    const prompt = document.getElementById('prompt');
+    prompt.style.opacity = '1';
+
+    const wrapper = document.getElementById('bottleWrapper');
+    setTimeout(() => wrapper.classList.add('idle-hint'), 400);
+  });
+
+  isAnimating = false;
+}
+
+// ── Flying star: matches reference image — wide arms, sharp tips, 3-plane facets ──
+function buildFlyingStarSVG(col) {
+  // Wider inner radius = broader arms like the reference
+  const outerR = 46, innerR = 20;
+
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const angle = (i * Math.PI / 5) - Math.PI / 2;
+    const r = i % 2 === 0 ? outerR : innerR;
+    pts.push([r * Math.cos(angle), r * Math.sin(angle)]);
+  }
+
+  const p = pt => `${pt[0].toFixed(2)},${pt[1].toFixed(2)}`;
+  const ptStr = pts.map(p).join(' ');
+
+  // Parse mid colour for glow
+  const hex = col.mid.replace('#','');
+  const cr = parseInt(hex.slice(0,2),16);
+  const cg = parseInt(hex.slice(2,4),16);
+  const cb = parseInt(hex.slice(4,6),16);
+
+  // Unique IDs to avoid conflicts
+  const uid = Math.random().toString(36).slice(2,6);
+
+  // Centre of star
+  const C = [0, 0];
+
+  // For each arm: 3 facet planes
+  // - Left face (light): tip → innerL → midpoint of (tip+centre midway) 
+  // - Right face (mid): tip → midpoint → innerR
+  // - Inner/base (dark): innerL → C → innerR (the valley between arms)
+  let facets = '';
+
+  for (let i = 0; i < 5; i++) {
+    const tip = pts[i * 2];
+    const iL  = pts[(i*2 - 1 + 10) % 10];  // inner-left valley point
+    const iR  = pts[(i*2 + 1) % 10];        // inner-right valley point
+
+    // Ridge: a point elevated along the arm centreline, pulled toward tip
+    // This creates the "raised" spine of each arm
+    const ridge = [
+      tip[0] * 0.55 + C[0] * 0.45,
+      tip[1] * 0.55 + C[1] * 0.45
+    ];
+
+    // LEFT facet — light side (upper-left illumination)
+    facets += `<polygon points="${p(tip)} ${p(iL)} ${p(ridge)}"
+      fill="${col.light}" fill-opacity="0.95"/>`;
+
+    // RIGHT facet — slightly darker (shadow side)
+    facets += `<polygon points="${p(tip)} ${p(ridge)} ${p(iR)}"
+      fill="${col.mid}" fill-opacity="0.80"/>`;
+
+    // INNER valley — darkest (between arms, faces away from light)
+    facets += `<polygon points="${p(iL)} ${p(C)} ${p(ridge)}"
+      fill="${col.dark}" fill-opacity="0.60"/>`;
+
+    facets += `<polygon points="${p(iR)} ${p(C)} ${p(ridge)}"
+      fill="${col.dark}" fill-opacity="0.42"/>`;
+  }
+
+  // Slightly rounded outline — just a touch at the tips, straight sides
+  function softOutline() {
+    const n = pts.length;
+    let d = '';
+    for (let i = 0; i < n; i++) {
+      const cur  = pts[i];
+      const next = pts[(i+1)%n];
+      const isTip = (i % 2 === 0);
+      if (i === 0) d += `M ${cur[0].toFixed(2)},${cur[1].toFixed(2)} `;
+      if (isTip) {
+        // Gentle rounding at tip only — pull control point 18% toward centre
+        const round = 0.18;
+        const cx1 = (cur[0]*(1-round)).toFixed(2);
+        const cy1 = (cur[1]*(1-round)).toFixed(2);
+        const cx2 = (next[0]*(1-round*0.4)+cur[0]*round*0.4).toFixed(2);
+        const cy2 = (next[1]*(1-round*0.4)+cur[1]*round*0.4).toFixed(2);
+        d += `C ${cx1},${cy1} ${cx2},${cy2} ${next[0].toFixed(2)},${next[1].toFixed(2)} `;
+      } else {
+        // Perfectly straight sides
+        d += `L ${next[0].toFixed(2)},${next[1].toFixed(2)} `;
+      }
+    }
+    return d + 'Z';
+  }
+
+  const outline = softOutline();
+
+  return `<svg viewBox="-50 -50 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="fg${uid}" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="rgba(${cr},${cg},${cb},0.40)"/>
+        <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="rgba(0,0,0,0.18)"/>
+      </filter>
+      <clipPath id="fc${uid}">
+        <path d="${outline}"/>
+      </clipPath>
+    </defs>
+    <g filter="url(#fg${uid})">
+      <!-- Base -->
+      <path d="${outline}" fill="${col.mid}"/>
+      <!-- Facets clipped to outline -->
+      <g clip-path="url(#fc${uid})">
+        ${facets}
+      </g>
+      <!-- Outline — thin, slightly dark -->
+      <path d="${outline}" fill="none" stroke="${col.dark}"
+        stroke-width="0.8" stroke-opacity="0.20"/>
+      <!-- Top-left specular glint -->
+      <ellipse cx="-6" cy="-22" rx="9" ry="5"
+        fill="white" fill-opacity="0.55" transform="rotate(-18,-6,-22)"/>
+    </g>
+  </svg>`;
+}
+function launchFlyingStar() {
+  const col = STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)];
+  const el  = document.getElementById('flyingStarEl');
+
+  // Build star SVG
+  el.innerHTML = buildFlyingStarSVG(col);
+
+  // Fly star from cork mouth to screen centre using a fixed overlay div
+  // anchored to the nearest positioned ancestor (works in Squarespace too)
+  const jar      = document.querySelector('.jar-svg-wrap');
+  const jarRect  = jar.getBoundingClientRect();
+  const startX   = jarRect.left + jarRect.width * 0.5 - 45;
+  const startY   = jarRect.top  + jarRect.height * 0.22 - 45;
+  const endX     = window.innerWidth  * 0.5 - 45;
+  const endY     = window.innerHeight * 0.38 - 45;  // lands in upper-centre
+
+  // Animate using a flying div placed in the document root
+  const root = document.fullscreenElement || document.documentElement;
+  const flyer = document.createElement('div');
+  flyer.style.cssText = 'position:fixed;pointer-events:none;z-index:9999;width:90px;height:90px;left:0;top:0;';
+  flyer.innerHTML = el.innerHTML;
+  root.appendChild(flyer);
+
+  const duration  = 900;
+  const startTime = performance.now();
+  const startRot  = (Math.random() * 60 - 30);
+  const endRot    = startRot + (Math.random() * 40 - 20);
+
+  function tick(now) {
+    const rawT = Math.min((now - startTime) / duration, 1);
+    const t    = 1 - Math.pow(1 - rawT, 3);
+    const arcY = -Math.sin(rawT * Math.PI) * 60;
+    const x    = startX + (endX - startX) * t;
+    const y    = startY + (endY - startY) * t + arcY;
+    const sc   = 0.25 + t * 0.75;
+    const rot  = startRot + (endRot - startRot) * t;
+
+    flyer.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+    flyer.style.opacity   = Math.min(rawT * 4, 1).toFixed(3);
+
+    if (rawT < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      // Swap flyer out, show the real star inside the container
+      flyer.remove();
+      el.style.display   = 'block';
+      el.style.animation = 'flyStarFloat 3s ease-in-out infinite alternate';
+    }
+  }
+
+  requestAnimationFrame(tick);
+}
+
+function hideFlyingStar() {
+  const el = document.getElementById('flyingStarEl');
+  el.style.animation = '';
+  el.style.display   = 'none';
+  el.innerHTML = '';
+  // Remove any leftover flight clones
+  document.querySelectorAll('body > div[style*="z-index:102"]').forEach(d => d.remove());
+}
+
+function spawnParticles() {
+  const wrapper = document.getElementById('bottleWrapper');
+  const rect = wrapper.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + 10;
+
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    p.textContent = '✦';
+    p.style.left = (cx + (Math.random() - 0.5) * 80) + 'px';
+    p.style.top = cy + 'px';
+    p.style.color = STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)];
+    p.style.fontSize = (0.6 + Math.random() * 0.8) + 'rem';
+    p.style.setProperty('--dur', (0.8 + Math.random() * 1) + 's');
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 2000);
+  }
+}
+
+// Touch support
+document.getElementById('bottleWrapper').addEventListener('touchstart', (e) => {
+  e.preventDefault();
+  onBottleClick();
+}, { passive: false });
+
+// Set cork to initial plugged-in position (called last so function is defined)
+setCorkTransform();
+
+// ── Share modal ────────────────────────────────────────────────
+// ── Write A Star modal ────────────────────────────────────────
+function openWriteModal() {
+  document.getElementById('writeText').value = '';
+  document.getElementById('writeCount').textContent = '0';
+  document.getElementById('writeModalBackdrop').classList.add('show');
+  setTimeout(() => document.getElementById('writeText').focus(), 300);
+}
+
+function closeWriteModal() {
+  document.getElementById('writeModalBackdrop').classList.remove('show');
+}
+
+function handleWriteBackdropClick(e) {
+  if (e.target === document.getElementById('writeModalBackdrop')) closeWriteModal();
+}
+
+function updateWriteCount() {
+  const len = document.getElementById('writeText').value.length;
+  document.getElementById('writeCount').textContent = len;
+}
+
+function cancelWriteStar() {
+  closeWriteModal();
+  // Go back to idle — hide message overlay and reset bottle
+  resetBottle();
+}
+
+function submitWriteStar() {
+  const text = document.getElementById('writeText').value.trim();
+  if (!text) {
+    document.getElementById('writeText').focus();
+    return;
+  }
+
+  // Close modal
+  closeWriteModal();
+
+  // Hide the message popup immediately
+  document.getElementById('flyingStarContainer').classList.remove('show');
+  document.getElementById('overlay').classList.remove('show');
+  document.getElementById('btnRow').classList.remove('show');
+  hideFlyingStar();
+
+  // Short pause, then animate the user's star dropping into the bottle
+  setTimeout(() => {
+    animateWriteStarDrop(() => {
+      // After star drops in, cork plugs back — show confirmation message, then restore idle
+      animateCorkReturn(() => {
+        starEls.forEach(s => { s.el.style.transform = ''; });
+
+        // Show a warm confirmation in the prompt area
+        const prompt = document.getElementById('prompt');
+        const confirmMessages = [
+          "Your star is safe inside. May every word you wrote find its way back to you.",
+          "Your kindness is now part of this jar, and it will reach the right person at the right time.",
+          "Your star is in the bottle now. The kindness you put into the world will come back to you.",
+          "Your star has been sent into the universe, and it hears you. The good you give never goes unnoticed.",
+          "Your kindness is seen, and it matters. The light you offer to others will brighten your own path too."
+        ];
+        const msg = confirmMessages[Math.floor(Math.random() * confirmMessages.length)];
+
+        prompt.style.transition = 'opacity 0.6s ease';
+        prompt.style.opacity = '0';
+        setTimeout(() => {
+          prompt.textContent = msg;
+          prompt.style.opacity = '1';
+          // After a few seconds, fade back to the original prompt
+          setTimeout(() => {
+            prompt.style.opacity = '0';
+            setTimeout(() => {
+              prompt.textContent = 'Give the bottle a little shake ✨';
+              prompt.style.opacity = '1';
+              const wrapper = document.getElementById('bottleWrapper');
+              setTimeout(() => wrapper.classList.add('idle-hint'), 400);
+            }, 700);
+          }, 8000);
+        }, 400);
+      });
+      isAnimating = false;
+    });
+  }, 200);
+}
+
+function animateWriteStarDrop(onDone) {
+  // Pick a random colour for the user's star
+  const col = STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)];
+  const el  = document.getElementById('writeDropStar');
+  el.innerHTML = buildFlyingStarSVG(col);
+  el.style.display = 'block';
+
+  // Start position: horizontally centred, above the jar
+  const jar     = document.querySelector('.jar-svg-wrap');
+  const jarRect = jar.getBoundingClientRect();
+  const jarCentreX = jarRect.left + jarRect.width * 0.5;
+  // Mouth of jar (where star enters): roughly 22% from top of jar
+  const jarMouthY  = jarRect.top + jarRect.height * 0.22;
+  // Target: inside the jar body (around 60% down)
+  const jarInsideY = jarRect.top + jarRect.height * 0.60;
+
+  // Animate from above down into jar
+  const startY   = jarRect.top - 100;
+  const duration = 1100;
+  const startTime = performance.now();
+
+  // Random rotation
+  const startRot = (Math.random() * 40 - 20);
+
+  function tick(now) {
+    const rawT = Math.min((now - startTime) / duration, 1);
+    const t    = rawT < 0.5
+      ? 2 * rawT * rawT                        // ease-in first half
+      : 1 - Math.pow(-2 * rawT + 2, 2) / 2;   // ease-out second half
+
+    const y     = startY + (jarInsideY - startY) * t;
+    const scale = 1.0 - t * 0.55;   // shrinks as it enters jar
+    const rot   = startRot + t * 30;
+
+    // Glow pulses as it gets close to jar mouth
+    const nearMouth = rawT > 0.4 && rawT < 0.75;
+    const glowStr   = nearMouth ? `drop-shadow(0 0 ${(1 - Math.abs(rawT - 0.575) * 4) * 20 + 4}px rgba(200,160,255,0.9))` : '';
+
+    el.style.left      = (jarCentreX - 40) + 'px';
+    el.style.top       = y + 'px';
+    el.style.transform = `scale(${scale.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+    el.style.opacity   = rawT < 0.85 ? '1' : (1 - (rawT - 0.85) / 0.15).toFixed(3);
+    el.style.filter    = glowStr;
+
+    if (rawT < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      el.style.display = 'none';
+      el.style.filter  = '';
+      if (onDone) onDone();
+    }
+  }
+
+  requestAnimationFrame(tick);
+}
+</script>
+
+</div>
+<script>
+
+// ============================================================
+// 50 MESSAGES OF KINDNESS — edit these freely!
+// ============================================================
+const messages = [
+  // 1–10: Self-worth & showing up
+  "You are doing so much better than you think. Give yourself credit for showing up today.",
+  "The world is genuinely brighter because you are in it. Don't forget that.",
+  "Your kindness creates ripples you'll never fully see. Keep going.",
+  "It's okay to rest. Even stars need a moment to simply shine where they are.",
+  "You have survived every hard day so far. That's not nothing — that's everything.",
+  "Someone out there is grateful for a small thing you did and may never have told you.",
+  "You are not behind. You are exactly where your story needs you to be right now.",
+  "The way you love the people in your life is its own kind of magic.",
+  "Healing isn't linear, and neither is any life worth living. Be gentle with yourself.",
+  "You deserve the same grace and patience you so freely give to others.",
+  // 11–20: Worthiness & belonging
+  "There is no version of tomorrow that needs you to be anything other than you.",
+  "Your feelings are valid, your dreams are valid, and so are you.",
+  "Some days just getting dressed is an act of courage. That counts.",
+  "You've brought more light into someone's day without even knowing it.",
+  "The small joys you notice — a warm drink, a quiet moment — are a kind of wisdom.",
+  "You are not too much, and you are never too little. You are just right.",
+  "Whatever you are carrying right now, you don't have to carry it perfectly.",
+  "Your presence matters more than your productivity. You are worthy of belonging.",
+  "Be patient with yourself. Everything blooms in its own season.",
+  "The courage it takes to try again after a hard day is extraordinary. You have it.",
+  // 21–30: Connection & gentleness
+  "You are someone's safe harbour, even if they haven't said it out loud yet.",
+  "Softness is not weakness. Your gentleness is a quiet kind of strength.",
+  "Joy is allowed, even now. Especially now. You are allowed to feel good.",
+  "Whatever today looked like, you made it through. That is enough. You are enough.",
+  "Stars don't worry about being seen. They just shine. So do you.",
+  "You are allowed to take up space, have needs, and ask for help.",
+  "The fact that you care so deeply is one of the most beautiful things about you.",
+  "You don't have to earn rest. You are allowed to simply exist and breathe.",
+  "Every small act of kindness you give out comes back to you in ways you can't always see.",
+  "There is strength in your story, even in — especially in — the chapters that were hard.",
+  // 31–40: Hope & growth
+  "You are growing, even when it doesn't feel like it. Roots deepen before flowers bloom.",
+  "The best thing you can do today is be a little kinder to yourself than yesterday.",
+  "You are not your worst day, your worst thought, or your hardest season.",
+  "Something good is coming. You don't have to know what it is to trust that it will.",
+  "You have already overcome so much. Your resilience is real, even when you can't feel it.",
+  "It's okay to not have it all figured out. Most beautiful things unfold slowly.",
+  "Your sensitivity is not a flaw — it means you feel the world fully. That is a gift.",
+  "You are exactly the kind of person who makes the world a gentler place.",
+  "Let yourself be loved. You are worthy of every good thing that comes your way.",
+  "Today, just being you is more than enough.",
+  // 41–50: Encouragement & light
+  "The light you carry doesn't dim when you share it. Let it shine.",
+  "You matter more than you know, to more people than you realise.",
+  "It's okay to ask for what you need. That is not weakness — it is wisdom.",
+  "You are not alone in this, even when it feels that way. So many hearts are with you.",
+  "Even on the smallest, quietest days, you are doing something worth noticing.",
+  "You were made with intention and care. Your life has meaning and purpose.",
+  "Give yourself permission to be human — imperfect, growing, and wholly worthy of love.",
+  "The world needs your particular kind of magic. Please keep sharing it.",
+  "You are a rare and wonderful person. Someone is lucky to know you.",
+  "Whatever you're working toward — you're closer than you think. Keep going."
+];
+
+// ============================================================
+// Build starfield
+// ============================================================
+const starfield = document.getElementById('starfield');
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement('span');
+  s.style.left = Math.random() * 100 + '%';
+  s.style.top = Math.random() * 100 + '%';
+  s.style.setProperty('--dur', (2 + Math.random() * 4) + 's');
+  s.style.setProperty('--delay', (Math.random() * 5) + 's');
+  s.style.setProperty('--bright', (0.3 + Math.random() * 0.7).toFixed(2));
+  s.style.width = s.style.height = (1 + Math.random() * 2.5) + 'px';
+  starfield.appendChild(s);
+}
+
+// ============================================================
+// Build mini stars — FACETED LOW-POLY 3D style (like the reference image)
+// Each star has distinct triangular face polygons in light/mid/dark shades
+// Jar interior: x 16..184 (w=168), y 117..477 (h=360)
+// Fill bottom half: y ~300 down to 472
+// ============================================================
+const STAR_COLORS = [
+  { light: '#ffd6d6', mid: '#f4a0a0', dark: '#d97878' }, // pastel rose
+  { light: '#ffdfc4', mid: '#f4b88a', dark: '#d99060' }, // pastel peach
+  { light: '#fff4b0', mid: '#f5e070', dark: '#d4bc40' }, // pastel yellow
+  { light: '#d4f4b0', mid: '#a8e078', dark: '#80c050' }, // pastel lime
+  { light: '#b8f0e0', mid: '#80d8c0', dark: '#58b8a0' }, // pastel mint
+  { light: '#b8e8f8', mid: '#80c8f0', dark: '#58a8d8' }, // pastel sky
+  { light: '#c4d4ff', mid: '#96b0f4', dark: '#7090d8' }, // pastel periwinkle
+  { light: '#e0c4f8', mid: '#c094f0', dark: '#a070d0' }, // pastel lavender
+  { light: '#ffc8e8', mid: '#f498cc', dark: '#d870a8' }, // pastel pink
+  { light: '#c8f0f0', mid: '#8ed8d8', dark: '#60b8b8' }, // pastel teal
+  { light: '#f8d4f0', mid: '#e8a8e0', dark: '#c880c0' }, // pastel lilac
+  { light: '#ffecc8', mid: '#f8d090', dark: '#e0b060' }, // pastel butter
+];
+
+const ns = 'http://www.w3.org/2000/svg';
+const svgEl = document.querySelector('.jar-svg-wrap svg');
+const svgDefs = svgEl.querySelector('defs');
+const starsGroup = document.getElementById('starsInside');
+
+// Add a drop-shadow filter for the stars
+svgDefs.insertAdjacentHTML('beforeend', `
+  <filter id="starShadow" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="1.5" dy="2.5" stdDeviation="2" flood-color="rgba(0,0,0,0.35)"/>
+  </filter>`);
+
+// ----------------------------------------------------------------
+// Compute a 5-point star's 10 vertices (tips + inner points)
+// centred at 0,0, tip pointing up
+// ----------------------------------------------------------------
+function starPoints(outerR, innerR) {
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const angle = (i * Math.PI / 5) - Math.PI / 2;
+    const r = (i % 2 === 0) ? outerR : innerR;
+    pts.push([r * Math.cos(angle), r * Math.sin(angle)]);
+  }
+  return pts; // [tip0, inner0, tip1, inner1, ... tip4, inner4]
+}
+
+// ----------------------------------------------------------------
+// Build a SOFTLY-SHADED star — just 3 zones (light tip tops, mid body,
+// darker lower/inner area). Much less faceted, more smooth & pastel.
+// ----------------------------------------------------------------
+function buildFacetedStar(cx, cy, outerR, innerR, col, rotDeg, uid) {
+  const pts = starPoints(outerR, innerR);
+
+  // Classic star: gently rounded tips, straight sides
+  function puffyPath() {
+    const n = pts.length;
+    let d = '';
+    for (let i = 0; i < n; i++) {
+      const cur  = pts[i];
+      const next = pts[(i + 1) % n];
+      const isTip = (i % 2 === 0);
+      if (i === 0) d += `M ${cur[0].toFixed(2)},${cur[1].toFixed(2)} `;
+
+      if (isTip) {
+        // Gently rounded tip
+        const r = 0.28;
+        const c1x = (cur[0]  * (1 - r)).toFixed(2);
+        const c1y = (cur[1]  * (1 - r)).toFixed(2);
+        const c2x = (next[0] * (1 - r * 0.5) + cur[0] * (r * 0.5)).toFixed(2);
+        const c2y = (next[1] * (1 - r * 0.5) + cur[1] * (r * 0.5)).toFixed(2);
+        d += `C ${c1x},${c1y} ${c2x},${c2y} ${next[0].toFixed(2)},${next[1].toFixed(2)} `;
+      } else {
+        // Straight sides
+        d += `L ${next[0].toFixed(2)},${next[1].toFixed(2)} `;
+      }
+    }
+    return d + 'Z';
+  }
+
+  const path = puffyPath();
+  let paths = '';
+
+  // Flat base body only — no lighting or reflections
+  paths += `<path d="${path}" fill="${col.mid}"/>`;
+
+  // Outline stroke
+  paths += `<path d="${path}" fill="none" stroke="${col.dark}" stroke-width="0.5" stroke-opacity="0.18"/>`;
+
+  return `<g transform="rotate(${rotDeg})" filter="url(#starShadow)">${paths}</g>`;
+}
+
+function starOutlinePath(pts) {
+  return 'M ' + pts.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' L ') + ' Z';
+}
+
+// ----------------------------------------------------------------
+// Build a SIDE-PROFILE star — the plump lens shape you see when a
+// paper lucky star is viewed from the side. Looks like a fat pill
+// with subtle ridges where the star's five points pinch the equator.
+// scaleX already applied externally — geometry is at normal width here,
+// the outer g's scale(scaleX,1) squishes it into the side view.
+// ----------------------------------------------------------------
+function buildSideProfile(outerR, col, uid) {
+  const R  = outerR;       // half-height of the lens
+  const W  = outerR * 1.1; // half-width (slightly wider than tall = plump)
+
+  // Main lens body: two arcs — top and bottom bezier humps
+  const body = `M ${(-W).toFixed(1)},0
+    C ${(-W).toFixed(1)},${(-R*1.05).toFixed(1)} ${W.toFixed(1)},${(-R*1.05).toFixed(1)} ${W.toFixed(1)},0
+    C ${W.toFixed(1)},${(R*1.05).toFixed(1)} ${(-W).toFixed(1)},${(R*1.05).toFixed(1)} ${(-W).toFixed(1)},0 Z`;
+
+  // 5 subtle equatorial pinch-marks where star tips meet the equator
+  // These appear as very slight indentations on the silhouette edge
+  const pinches = [];
+  for (let i = 0; i < 5; i++) {
+    const angle = (i * 2 * Math.PI / 5) - Math.PI / 2;
+    const px = (Math.cos(angle) * W * 0.92).toFixed(1);
+    const py = (Math.sin(angle) * R * 0.18).toFixed(1); // very small vertical
+    pinches.push({ px, py, angle });
+  }
+
+  let paths = '';
+
+  // Drop shadow
+  paths += `<path d="${body}" fill="${col.dark}" fill-opacity="0.20" transform="translate(1.5,2.5)"/>`;
+
+  // Base mid-colour body
+  paths += `<path d="${body}" fill="${col.mid}"/>`;
+
+  // Top highlight arc — lighter zone across upper half
+  const hiArc = `M ${(-W*0.85).toFixed(1)},${(-R*0.12).toFixed(1)}
+    C ${(-W*0.5).toFixed(1)},${(-R*0.95).toFixed(1)} ${(W*0.5).toFixed(1)},${(-R*0.95).toFixed(1)} ${(W*0.85).toFixed(1)},${(-R*0.12).toFixed(1)}
+    C ${(W*0.4).toFixed(1)},${(-R*0.25).toFixed(1)} ${(-W*0.4).toFixed(1)},${(-R*0.25).toFixed(1)} ${(-W*0.85).toFixed(1)},${(-R*0.12).toFixed(1)} Z`;
+  paths += `<path d="${hiArc}" fill="${col.light}" fill-opacity="0.75"/>`;
+
+  // Bottom shadow arc — darker zone across lower half
+  const shArc = `M ${(-W*0.8).toFixed(1)},${(R*0.15).toFixed(1)}
+    C ${(-W*0.4).toFixed(1)},${(R*0.30).toFixed(1)} ${(W*0.4).toFixed(1)},${(R*0.30).toFixed(1)} ${(W*0.8).toFixed(1)},${(R*0.15).toFixed(1)}
+    C ${(W*0.5).toFixed(1)},${(R*1.05).toFixed(1)} ${(-W*0.5).toFixed(1)},${(R*1.05).toFixed(1)} ${(-W*0.8).toFixed(1)},${(R*0.15).toFixed(1)} Z`;
+  paths += `<path d="${shArc}" fill="${col.dark}" fill-opacity="0.22"/>`;
+
+  // Subtle equatorial ridge lines (5 soft lines from centre to edge)
+  for (const { px, py } of pinches) {
+    paths += `<line x1="0" y1="0" x2="${px}" y2="${py}" stroke="${col.dark}" stroke-width="0.6" stroke-opacity="0.18"/>`;
+  }
+
+  // Outline
+  paths += `<path d="${body}" fill="none" stroke="${col.dark}" stroke-width="0.5" stroke-opacity="0.25"/>`;
+
+  // White specular glint — top-left
+  paths += `<ellipse cx="${(-W*0.22).toFixed(1)}" cy="${(-R*0.42).toFixed(1)}"
+    rx="${(W*0.28).toFixed(1)}" ry="${(R*0.18).toFixed(1)}"
+    fill="white" fill-opacity="0.55" transform="rotate(-15,${(-W*0.22).toFixed(1)},${(-R*0.42).toFixed(1)})"/>`;
+
+  return `<g filter="url(#starShadow)">${paths}</g>`;
+}
+
+// ----------------------------------------------------------------
+// Layout: all face-front, uniform size, heavily overlapping
+// ----------------------------------------------------------------
+const JAR_LEFT  = 28;
+const JAR_RIGHT = 192;
+const FILL_TOP  = 360;
+const FILL_BOT  = 516;
+
+const OUTER_R = 17;
+const INNER_R = 8;
+
+// Step smaller than radius so stars heavily overlap
+const ROW_H = 19;
+const COL_W = 21;
+const centres = [];
+let rowIdx = 0;
+
+for (let y = FILL_BOT; y >= FILL_TOP; y -= ROW_H) {
+  const distFromMid = Math.abs(y - (198 + 164));
+  const cornerR = 19;
+  const halfH = 164;
+  let xInset = 4;
+  if (distFromMid > halfH - cornerR) {
+    const dy = distFromMid - (halfH - cornerR);
+    xInset = cornerR - Math.sqrt(Math.max(0, cornerR * cornerR - dy * dy));
+  }
+  const left  = JAR_LEFT  + xInset + 2;
+  const right = JAR_RIGHT - xInset - 2;
+  const offset = (rowIdx % 2) ? COL_W * 0.5 : 0;
+  for (let x = left + offset; x <= right; x += COL_W) {
+    const jx = (Math.random() - 0.5) * 6;
+    const jy = (Math.random() - 0.5) * 5;
+    centres.push({ x: x + jx, y: y + jy });
+  }
+  rowIdx++;
+}
+
+// Draw bottom rows first so upper stars layer on top
+centres.sort((a, b) => b.y - a.y);
+
+centres.forEach((c, i) => {
+  const col    = STAR_COLORS[i % STAR_COLORS.length];
+  const rotDeg = Math.floor(Math.random() * 360);
+  const dur    = (0.25 + Math.random() * 0.30).toFixed(2);
+  const delay  = (Math.random() * 0.25).toFixed(2);
+  const uid    = 'fs' + i;
+
+  const g = document.createElementNS(ns, 'g');
+  g.setAttribute('class', 'mini-star-g');
+  g.dataset.bx    = c.x.toFixed(2);
+  g.dataset.by    = c.y.toFixed(2);
+  g.dataset.rot   = rotDeg;
+  g.dataset.sxBase = '1';
+  // Gentle idle drift: CSS vars hold absolute SVG positions (px = SVG units here)
+  // --ax/--ay = start pos, --bx2/--by2 = end pos (base + tiny drift)
+  const driftDur   = (2.5 + Math.random() * 3).toFixed(2);
+  const driftDelay = (Math.random() * 4).toFixed(2);
+  const ddx = ((Math.random() - 0.5) * 3).toFixed(1);  // ±1.5 SVG unit drift
+  const ddy = ((Math.random() - 0.5) * 3).toFixed(1);
+  const rotB = (rotDeg + (Math.random() - 0.5) * 8).toFixed(1);
+  g.style.setProperty('--drift-dur',   driftDur + 's');
+  g.style.setProperty('--drift-delay', driftDelay + 's');
+  g.style.setProperty('--ax',   c.x.toFixed(2) + 'px');
+  g.style.setProperty('--ay',   c.y.toFixed(2) + 'px');
+  g.style.setProperty('--bx2',  (c.x + parseFloat(ddx)).toFixed(2) + 'px');
+  g.style.setProperty('--by2',  (c.y + parseFloat(ddy)).toFixed(2) + 'px');
+  g.style.setProperty('--rot-a', rotDeg + 'deg');
+  g.style.setProperty('--rot-b', rotB + 'deg');
+  // NO transform attribute — CSS animation handles positioning entirely
+  g.innerHTML = buildFacetedStar(c.x, c.y, OUTER_R, INNER_R, col, rotDeg, uid);
+  starsGroup.appendChild(g);
+});
+
+// Declare starEls here so it exists before initStarPhysics is called
+const starEls = [];
+
+// Initialise physics state after all stars are in the DOM
+initStarPhysics();
+
+// ============================================================
+// Interaction logic + physics-driven star movement
+// ============================================================
+let isAnimating = false;
+
+// ── Bottle shake curve ──────────────────────────────────────
+// Returns the bottle's rotation angle (deg) at normalised time t ∈ [0,1]
+// Mirrors the CSS @keyframes shake keyframes exactly so we can sample it in JS
+const SHAKE_KF = [
+  { t: 0.00, r:  0,    x:  0   },
+  { t: 0.12, r: -4,    x: -3   },
+  { t: 0.25, r:  4,    x:  3   },
+  { t: 0.38, r: -3.5,  x: -2.5 },
+  { t: 0.50, r:  3,    x:  2   },
+  { t: 0.62, r: -2,    x: -1.5 },
+  { t: 0.74, r:  1.5,  x:  1   },
+  { t: 0.85, r: -1,    x: -0.5 },
+  { t: 0.93, r:  0.5,  x:  0.5 },
+  { t: 1.00, r:  0,    x:  0   },
+];
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+
+function sampleShake(t) {
+  // clamp
+  t = Math.max(0, Math.min(1, t));
+  for (let i = 1; i < SHAKE_KF.length; i++) {
+    if (t <= SHAKE_KF[i].t) {
+      const prev = SHAKE_KF[i - 1];
+      const next = SHAKE_KF[i];
+      const local = (t - prev.t) / (next.t - prev.t);
+      return {
+        r: lerp(prev.r, next.r, local),
+        x: lerp(prev.x, next.x, local)
+      };
+    }
+  }
+  return { r: 0, x: 0 };
+}
+
+// ── Per-star physics state ─────────────────────────────────
+
+function initStarPhysics() {
+  starEls.length = 0;
+  document.querySelectorAll('.mini-star-g').forEach(el => {
+    const bx  = parseFloat(el.dataset.bx)  || 0;
+    const by  = parseFloat(el.dataset.by)  || 0;
+    const rot = parseFloat(el.dataset.rot) || 0;
+    starEls.push({
+      el,
+      bx, by,
+      baseRot: rot,
+      curRot:  rot,
+      velRot:  0,
+      dx: 0, dy: 0,
+      velX: 0, velY: 0,
+      targetDx: 0, targetDy: 0, targetRot: rot,
+      phase: 'settle',
+      mass:     0.5 + Math.random() * 0.8,
+      friction: 0.80 + Math.random() * 0.10,
+    });
+  });
+}
+
+// ── RAF loop ───────────────────────────────────────────────
+let rafId = null;
+const SHAKE_DURATION = 1600;
+
+function applyStarTransforms() {
+  starEls.forEach(s => {
+    const tx = (s.bx + s.dx).toFixed(2);
+    const ty = (s.by + s.dy).toFixed(2);
+    s.el.style.transform = `translate(${tx}px, ${ty}px) rotate(${s.curRot.toFixed(2)}deg)`;
+  });
+}
+
+// Natural slow sway: each star gets a random target displacement,
+// then a spring pulls it there gently, then back to rest.
+// Feels like objects in a jar shifting lazily when disturbed.
+function startStarPhysics() {
+  if (rafId) cancelAnimationFrame(rafId);
+
+  // Assign each star a unique lazy target offset (the "resting lean" from the shake)
+  starEls.forEach(s => {
+    const angle   = Math.random() * Math.PI * 2;
+    const reach   = 2.5 + Math.random() * 3.5;   // 2.5–6 SVG units max lean
+    s.targetDx    = Math.cos(angle) * reach * (1 / s.mass);
+    s.targetDy    = Math.sin(angle) * reach * 0.55 * (1 / s.mass);
+    s.targetRot   = s.baseRot + (Math.random() - 0.5) * 10 * (1 / s.mass);
+    s.phase       = 'lean';   // lean toward target, then settle back
+  });
+
+  rafId = requestAnimationFrame(tickStarPhysics);
+}
+
+function tickStarPhysics() {
+  // Slow, viscous spring — stiffness & damping tuned for lazy organic motion
+  const STIFFNESS = 0.028;   // low = slow to reach target
+  const DAMPING   = 0.88;    // high = smooth, not bouncy
+
+  let anyMoving = false;
+
+  starEls.forEach(s => {
+    const tDx  = s.phase === 'lean' ? s.targetDx  : 0;
+    const tDy  = s.phase === 'lean' ? s.targetDy  : 0;
+    const tRot = s.phase === 'lean' ? s.targetRot : s.baseRot;
+
+    // Spring force toward target
+    s.velX   += (tDx  - s.dx)     * STIFFNESS;
+    s.velY   += (tDy  - s.dy)     * STIFFNESS;
+    s.velRot += (tRot - s.curRot) * STIFFNESS;
+
+    // Viscous damping
+    s.velX   *= DAMPING;
+    s.velY   *= DAMPING;
+    s.velRot *= DAMPING;
+
+    // Integrate
+    s.dx     += s.velX;
+    s.dy     += s.velY;
+    s.curRot += s.velRot;
+
+    // Check if close enough to target to switch phase
+    const atTarget = Math.abs(s.dx - tDx) < 0.3 &&
+                     Math.abs(s.dy - tDy) < 0.3 &&
+                     Math.abs(s.velX) < 0.04 && Math.abs(s.velY) < 0.04;
+
+    if (atTarget && s.phase === 'lean') {
+      s.phase = 'settle'; // now spring back to rest
+    }
+
+    if (Math.abs(s.velX) > 0.005 || Math.abs(s.velY) > 0.005 ||
+        Math.abs(s.velRot) > 0.005 || !atTarget) {
+      anyMoving = true;
+    }
+  });
+
+  applyStarTransforms();
+
+  if (anyMoving) {
+    rafId = requestAnimationFrame(tickStarPhysics);
+  } else {
+    settleStars();
+  }
+}
+
+function settleStars() {
+  // Spring back to rest with gentle damping
+  const SPRING   = 0.06;
+  const FRICTION = 0.80;
+
+  function settleTick() {
+    let allDone = true;
+
+    starEls.forEach(s => {
+      s.velRot += (s.baseRot - s.curRot) * SPRING;
+      s.velX   += -s.dx * SPRING;
+      s.velY   += -s.dy * SPRING;
+
+      s.velRot *= FRICTION;
+      s.velX   *= FRICTION;
+      s.velY   *= FRICTION;
+
+      s.curRot += s.velRot;
+      s.dx     += s.velX;
+      s.dy     += s.velY;
+
+      if (Math.abs(s.velRot) > 0.01 || Math.abs(s.velX) > 0.01 || Math.abs(s.velY) > 0.01) {
+        allDone = false;
+      }
+    });
+
+    applyStarTransforms();
+
+    if (!allDone) {
+      requestAnimationFrame(settleTick);
+    } else {
+      // Snap exactly to resting position and hold still (CSS drift stays paused)
+      starEls.forEach(s => {
+        s.curRot = s.baseRot; s.dx = 0; s.dy = 0;
+        s.velRot = 0; s.velX = 0; s.velY = 0;
+        // Keep inline style set so CSS drift animation stays overridden
+        s.el.style.transform = `translate(${s.bx.toFixed(1)}px, ${s.by.toFixed(1)}px) rotate(${s.baseRot.toFixed(1)}deg)`;
+      });
+    }
+  }
+
+  requestAnimationFrame(settleTick);
+}
+
+// ── Cork JS animation ─────────────────────────────────────
+// Cork state: dy = vertical offset (px up = negative), rot = rotation (deg)
+const corkState = { dy: 0, rot: 0, velDy: 0, velRot: 0 };
+
+function setCorkTransform() {
+  const el = document.getElementById('corkGroup');
+  const totalDy = (51 + corkState.dy).toFixed(2);
+  el.style.transform = `translate(0px, ${totalDy}px) rotate(${corkState.rot.toFixed(2)}deg)`;
+}
+
+// Animate cork popping off: wiggle, resistance, then pop up and arc away
+function animateCorkPop(onDone) {
+  const STEPS = [
+    // [targetDy, targetRot, duration_ms, easing] — wiggle phase
+    { dy: -4,  rot:  3,  dur: 120, ease: 'in'  },   // tug up-right
+    { dy: -2,  rot: -2,  dur: 100, ease: 'out' },   // bounce back
+    { dy: -6,  rot:  4,  dur: 130, ease: 'in'  },   // tug harder
+    { dy: -3,  rot: -3,  dur: 100, ease: 'out' },   // bounce
+    // pop phase — cork shoots up and tilts
+    { dy: -115, rot: -28, dur: 350, ease: 'pop' },  // fast upward arc — fully clears neck
+    { dy: -168, rot: -42, dur: 230, ease: 'coast' }, // slow coast at top
+  ];
+
+  let stepIdx = 0;
+  let stepStart = performance.now();
+  let fromDy = 0, fromRot = 0;
+
+  function easeFn(t, type) {
+    if (type === 'in')    return t * t;
+    if (type === 'out')   return 1 - (1 - t) * (1 - t);
+    if (type === 'pop')   return 1 - Math.pow(1 - t, 3);   // cubic ease-out (fast start)
+    if (type === 'coast') return t * (2 - t);               // ease-out
+    return t;
+  }
+
+  function tick(now) {
+    const step = STEPS[stepIdx];
+    const elapsed = now - stepStart;
+    const rawT = Math.min(elapsed / step.dur, 1);
+    const t = easeFn(rawT, step.ease);
+
+    corkState.dy  = fromDy  + (step.dy  - fromDy)  * t;
+    corkState.rot = fromRot + (step.rot - fromRot) * t;
+    setCorkTransform();
+
+    if (rawT < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      corkState.dy  = step.dy;
+      corkState.rot = step.rot;
+      stepIdx++;
+      if (stepIdx < STEPS.length) {
+        fromDy  = corkState.dy;
+        fromRot = corkState.rot;
+        stepStart = performance.now();
+        requestAnimationFrame(tick);
+      } else {
+        if (onDone) onDone();
+      }
+    }
+  }
+
+  fromDy  = corkState.dy;
+  fromRot = corkState.rot;
+  stepStart = performance.now();
+  requestAnimationFrame(tick);
+}
+
+// Animate cork plugging back in: drop from position, overshoot, settle
+function animateCorkReturn(onDone) {
+  // Cork falls from wherever it is back to home (dy=0, rot=0)
+  // Using a spring simulation so it seats naturally with a tiny bounce
+  const TARGET_DY  = 0;
+  const TARGET_ROT = 0;
+  const SPRING     = 0.08;   // spring stiffness
+  const DAMPING    = 0.72;   // damping (lower = more bouncy)
+
+  corkState.velDy  = 0;
+  corkState.velRot = 0;
+
+  // First: quick drop toward neck (gravity-like arc)
+  const dropSteps = [
+    { dy: corkState.dy * 0.5, rot: corkState.rot * 0.4, dur: 180, ease: 'in' },
+    { dy: 18,  rot: 4,  dur: 220, ease: 'in'  },  // plunge past 50% seat
+    { dy: -7,  rot: -3, dur: 130, ease: 'out' },  // bounce up
+    { dy: 4,   rot: 1,  dur: 110, ease: 'out' },  // settle
+    { dy: 0,   rot: 0,  dur: 130, ease: 'out' },  // 50% plugged in — flush, no gap
+  ];
+
+  let stepIdx = 0;
+  let stepStart = performance.now();
+  let fromDy = corkState.dy, fromRot = corkState.rot;
+
+  function easeFn(t, type) {
+    if (type === 'in')  return t * t * t;
+    if (type === 'out') return 1 - Math.pow(1 - t, 2);
+    return t;
+  }
+
+  function tick(now) {
+    const step = dropSteps[stepIdx];
+    const elapsed = now - stepStart;
+    const rawT = Math.min(elapsed / step.dur, 1);
+    const t = easeFn(rawT, step.ease);
+
+    corkState.dy  = fromDy  + (step.dy  - fromDy)  * t;
+    corkState.rot = fromRot + (step.rot - fromRot) * t;
+    setCorkTransform();
+
+    if (rawT < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      corkState.dy  = step.dy;
+      corkState.rot = step.rot;
+      stepIdx++;
+      if (stepIdx < dropSteps.length) {
+        fromDy  = corkState.dy;
+        fromRot = corkState.rot;
+        stepStart = performance.now();
+        requestAnimationFrame(tick);
+      } else {
+        // Snap to plugged-in position
+        corkState.dy = 0; corkState.rot = 0;
+        setCorkTransform();
+        if (onDone) onDone();
+      }
+    }
+  }
+
+  stepStart = performance.now();
+  requestAnimationFrame(tick);
+}
+
+// ── Bottle click handler ───────────────────────────────────
+function onBottleClick() {
+  if (isAnimating) return;
+  isAnimating = true;
+
+  const wrapper = document.getElementById('bottleWrapper');
+  const prompt  = document.getElementById('prompt');
+
+  wrapper.classList.remove('idle-hint');
+  prompt.style.opacity = '0';
+
+  // Shake bottle + give stars a nudge simultaneously
+  wrapper.classList.add('shaking');
+  startStarPhysics();
+
+  // After shake settles, pop the cork
+  setTimeout(() => {
+    wrapper.classList.remove('shaking');
+
+    animateCorkPop(() => {
+      // Cork is off — launch star from bottle mouth
+      spawnParticles();
+      launchFlyingStar();
+
+      setTimeout(() => {
+        document.getElementById('overlay').classList.add('show');
+
+        const msg = messages[Math.floor(Math.random() * messages.length)];
+        document.getElementById('messageText').textContent = msg;
+
+        document.getElementById('flyingStarContainer').classList.add('show');
+        document.getElementById('btnRow').classList.add('show');
+        isAnimating = false;
+      }, 750);
+    });
+
+  }, 1650);
+}
+
+function resetBottle() {
+  document.getElementById('flyingStarContainer').classList.remove('show');
+  document.getElementById('overlay').classList.remove('show');
+  document.getElementById('btnRow').classList.remove('show');
+  hideFlyingStar();
+
+  // Plug cork back in naturally
+  animateCorkReturn(() => {
+    // Re-enable gentle CSS drift now that we're back to idle
+    starEls.forEach(s => {
+      s.el.style.transform = ''; // clear inline style → CSS drift animation takes over
+    });
+
+    const prompt = document.getElementById('prompt');
+    prompt.style.opacity = '1';
+
+    const wrapper = document.getElementById('bottleWrapper');
+    setTimeout(() => wrapper.classList.add('idle-hint'), 400);
+  });
+
+  isAnimating = false;
+}
+
+// ── Flying star: matches reference image — wide arms, sharp tips, 3-plane facets ──
+function buildFlyingStarSVG(col) {
+  // Wider inner radius = broader arms like the reference
+  const outerR = 46, innerR = 20;
+
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const angle = (i * Math.PI / 5) - Math.PI / 2;
+    const r = i % 2 === 0 ? outerR : innerR;
+    pts.push([r * Math.cos(angle), r * Math.sin(angle)]);
+  }
+
+  const p = pt => `${pt[0].toFixed(2)},${pt[1].toFixed(2)}`;
+  const ptStr = pts.map(p).join(' ');
+
+  // Parse mid colour for glow
+  const hex = col.mid.replace('#','');
+  const cr = parseInt(hex.slice(0,2),16);
+  const cg = parseInt(hex.slice(2,4),16);
+  const cb = parseInt(hex.slice(4,6),16);
+
+  // Unique IDs to avoid conflicts
+  const uid = Math.random().toString(36).slice(2,6);
+
+  // Centre of star
+  const C = [0, 0];
+
+  // For each arm: 3 facet planes
+  // - Left face (light): tip → innerL → midpoint of (tip+centre midway) 
+  // - Right face (mid): tip → midpoint → innerR
+  // - Inner/base (dark): innerL → C → innerR (the valley between arms)
+  let facets = '';
+
+  for (let i = 0; i < 5; i++) {
+    const tip = pts[i * 2];
+    const iL  = pts[(i*2 - 1 + 10) % 10];  // inner-left valley point
+    const iR  = pts[(i*2 + 1) % 10];        // inner-right valley point
+
+    // Ridge: a point elevated along the arm centreline, pulled toward tip
+    // This creates the "raised" spine of each arm
+    const ridge = [
+      tip[0] * 0.55 + C[0] * 0.45,
+      tip[1] * 0.55 + C[1] * 0.45
+    ];
+
+    // LEFT facet — light side (upper-left illumination)
+    facets += `<polygon points="${p(tip)} ${p(iL)} ${p(ridge)}"
+      fill="${col.light}" fill-opacity="0.95"/>`;
+
+    // RIGHT facet — slightly darker (shadow side)
+    facets += `<polygon points="${p(tip)} ${p(ridge)} ${p(iR)}"
+      fill="${col.mid}" fill-opacity="0.80"/>`;
+
+    // INNER valley — darkest (between arms, faces away from light)
+    facets += `<polygon points="${p(iL)} ${p(C)} ${p(ridge)}"
+      fill="${col.dark}" fill-opacity="0.60"/>`;
+
+    facets += `<polygon points="${p(iR)} ${p(C)} ${p(ridge)}"
+      fill="${col.dark}" fill-opacity="0.42"/>`;
+  }
+
+  // Slightly rounded outline — just a touch at the tips, straight sides
+  function softOutline() {
+    const n = pts.length;
+    let d = '';
+    for (let i = 0; i < n; i++) {
+      const cur  = pts[i];
+      const next = pts[(i+1)%n];
+      const isTip = (i % 2 === 0);
+      if (i === 0) d += `M ${cur[0].toFixed(2)},${cur[1].toFixed(2)} `;
+      if (isTip) {
+        // Gentle rounding at tip only — pull control point 18% toward centre
+        const round = 0.18;
+        const cx1 = (cur[0]*(1-round)).toFixed(2);
+        const cy1 = (cur[1]*(1-round)).toFixed(2);
+        const cx2 = (next[0]*(1-round*0.4)+cur[0]*round*0.4).toFixed(2);
+        const cy2 = (next[1]*(1-round*0.4)+cur[1]*round*0.4).toFixed(2);
+        d += `C ${cx1},${cy1} ${cx2},${cy2} ${next[0].toFixed(2)},${next[1].toFixed(2)} `;
+      } else {
+        // Perfectly straight sides
+        d += `L ${next[0].toFixed(2)},${next[1].toFixed(2)} `;
+      }
+    }
+    return d + 'Z';
+  }
+
+  const outline = softOutline();
+
+  return `<svg viewBox="-50 -50 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="fg${uid}" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="rgba(${cr},${cg},${cb},0.40)"/>
+        <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="rgba(0,0,0,0.18)"/>
+      </filter>
+      <clipPath id="fc${uid}">
+        <path d="${outline}"/>
+      </clipPath>
+    </defs>
+    <g filter="url(#fg${uid})">
+      <!-- Base -->
+      <path d="${outline}" fill="${col.mid}"/>
+      <!-- Facets clipped to outline -->
+      <g clip-path="url(#fc${uid})">
+        ${facets}
+      </g>
+      <!-- Outline — thin, slightly dark -->
+      <path d="${outline}" fill="none" stroke="${col.dark}"
+        stroke-width="0.8" stroke-opacity="0.20"/>
+      <!-- Top-left specular glint -->
+      <ellipse cx="-6" cy="-22" rx="9" ry="5"
+        fill="white" fill-opacity="0.55" transform="rotate(-18,-6,-22)"/>
+    </g>
+  </svg>`;
+}
+function launchFlyingStar() {
+  const col = STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)];
+  const el  = document.getElementById('flyingStarEl');
+
+  // Build star SVG
+  el.innerHTML = buildFlyingStarSVG(col);
+
+  // Fly star from cork mouth to screen centre using a fixed overlay div
+  // anchored to the nearest positioned ancestor (works in Squarespace too)
+  const jar      = document.querySelector('.jar-svg-wrap');
+  const jarRect  = jar.getBoundingClientRect();
+  const startX   = jarRect.left + jarRect.width * 0.5 - 45;
+  const startY   = jarRect.top  + jarRect.height * 0.22 - 45;
+  const endX     = window.innerWidth  * 0.5 - 45;
+  const endY     = window.innerHeight * 0.38 - 45;  // lands in upper-centre
+
+  // Animate using a flying div placed in the document root
+  const root = document.fullscreenElement || document.documentElement;
+  const flyer = document.createElement('div');
+  flyer.style.cssText = 'position:fixed;pointer-events:none;z-index:9999;width:90px;height:90px;left:0;top:0;';
+  flyer.innerHTML = el.innerHTML;
+  root.appendChild(flyer);
+
+  const duration  = 900;
+  const startTime = performance.now();
+  const startRot  = (Math.random() * 60 - 30);
+  const endRot    = startRot + (Math.random() * 40 - 20);
+
+  function tick(now) {
+    const rawT = Math.min((now - startTime) / duration, 1);
+    const t    = 1 - Math.pow(1 - rawT, 3);
+    const arcY = -Math.sin(rawT * Math.PI) * 60;
+    const x    = startX + (endX - startX) * t;
+    const y    = startY + (endY - startY) * t + arcY;
+    const sc   = 0.25 + t * 0.75;
+    const rot  = startRot + (endRot - startRot) * t;
+
+    flyer.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+    flyer.style.opacity   = Math.min(rawT * 4, 1).toFixed(3);
+
+    if (rawT < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      // Swap flyer out, show the real star inside the container
+      flyer.remove();
+      el.style.display   = 'block';
+      el.style.animation = 'flyStarFloat 3s ease-in-out infinite alternate';
+    }
+  }
+
+  requestAnimationFrame(tick);
+}
+
+function hideFlyingStar() {
+  const el = document.getElementById('flyingStarEl');
+  el.style.animation = '';
+  el.style.display   = 'none';
+  el.innerHTML = '';
+  // Remove any leftover flight clones
+  document.querySelectorAll('body > div[style*="z-index:102"]').forEach(d => d.remove());
+}
+
+function spawnParticles() {
+  const wrapper = document.getElementById('bottleWrapper');
+  const rect = wrapper.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + 10;
+
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    p.textContent = '✦';
+    p.style.left = (cx + (Math.random() - 0.5) * 80) + 'px';
+    p.style.top = cy + 'px';
+    p.style.color = STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)];
+    p.style.fontSize = (0.6 + Math.random() * 0.8) + 'rem';
+    p.style.setProperty('--dur', (0.8 + Math.random() * 1) + 's');
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 2000);
+  }
+}
+
+// Touch support
+document.getElementById('bottleWrapper').addEventListener('touchstart', (e) => {
+  e.preventDefault();
+  onBottleClick();
+}, { passive: false });
+
+// Set cork to initial plugged-in position (called last so function is defined)
+setCorkTransform();
+
+// ── Share modal ────────────────────────────────────────────────
+// ── Write A Star modal ────────────────────────────────────────
+function openWriteModal() {
+  document.getElementById('writeText').value = '';
+  document.getElementById('writeCount').textContent = '0';
+  document.getElementById('writeModalBackdrop').classList.add('show');
+  setTimeout(() => document.getElementById('writeText').focus(), 300);
+}
+
+function closeWriteModal() {
+  document.getElementById('writeModalBackdrop').classList.remove('show');
+}
+
+function handleWriteBackdropClick(e) {
+  if (e.target === document.getElementById('writeModalBackdrop')) closeWriteModal();
+}
+
+function updateWriteCount() {
+  const len = document.getElementById('writeText').value.length;
+  document.getElementById('writeCount').textContent = len;
+}
+
+function cancelWriteStar() {
+  closeWriteModal();
+  // Go back to idle — hide message overlay and reset bottle
+  resetBottle();
+}
+
+function submitWriteStar() {
+  const text = document.getElementById('writeText').value.trim();
+  if (!text) {
+    document.getElementById('writeText').focus();
+    return;
+  }
+
+  // Close modal
+  closeWriteModal();
+
+  // Hide the message popup immediately
+  document.getElementById('flyingStarContainer').classList.remove('show');
+  document.getElementById('overlay').classList.remove('show');
+  document.getElementById('btnRow').classList.remove('show');
+  hideFlyingStar();
+
+  // Short pause, then animate the user's star dropping into the bottle
+  setTimeout(() => {
+    animateWriteStarDrop(() => {
+      // After star drops in, cork plugs back — show confirmation message, then restore idle
+      animateCorkReturn(() => {
+        starEls.forEach(s => { s.el.style.transform = ''; });
+
+        // Show a warm confirmation in the prompt area
+        const prompt = document.getElementById('prompt');
+        const confirmMessages = [
+          "Your star is safe inside. May every word you wrote find its way back to you.",
+          "Your kindness is now part of this jar, and it will reach the right person at the right time.",
+          "Your star is in the bottle now. The kindness you put into the world will come back to you.",
+          "Your star has been sent into the universe, and it hears you. The good you give never goes unnoticed.",
+          "Your kindness is seen, and it matters. The light you offer to others will brighten your own path too."
+        ];
+        const msg = confirmMessages[Math.floor(Math.random() * confirmMessages.length)];
+
+        prompt.style.transition = 'opacity 0.6s ease';
+        prompt.style.opacity = '0';
+        setTimeout(() => {
+          prompt.textContent = msg;
+          prompt.style.opacity = '1';
+          // After a few seconds, fade back to the original prompt
+          setTimeout(() => {
+            prompt.style.opacity = '0';
+            setTimeout(() => {
+              prompt.textContent = 'Give the bottle a little shake ✨';
+              prompt.style.opacity = '1';
+              const wrapper = document.getElementById('bottleWrapper');
+              setTimeout(() => wrapper.classList.add('idle-hint'), 400);
+            }, 700);
+          }, 8000);
+        }, 400);
+      });
+      isAnimating = false;
+    });
+  }, 200);
+}
+
+function animateWriteStarDrop(onDone) {
+  // Pick a random colour for the user's star
+  const col = STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)];
+  const el  = document.getElementById('writeDropStar');
+  el.innerHTML = buildFlyingStarSVG(col);
+  el.style.display = 'block';
+
+  // Start position: horizontally centred, above the jar
+  const jar     = document.querySelector('.jar-svg-wrap');
+  const jarRect = jar.getBoundingClientRect();
+  const jarCentreX = jarRect.left + jarRect.width * 0.5;
+  // Mouth of jar (where star enters): roughly 22% from top of jar
+  const jarMouthY  = jarRect.top + jarRect.height * 0.22;
+  // Target: inside the jar body (around 60% down)
+  const jarInsideY = jarRect.top + jarRect.height * 0.60;
+
+  // Animate from above down into jar
+  const startY   = jarRect.top - 100;
+  const duration = 1100;
+  const startTime = performance.now();
+
+  // Random rotation
+  const startRot = (Math.random() * 40 - 20);
+
+  function tick(now) {
+    const rawT = Math.min((now - startTime) / duration, 1);
+    const t    = rawT < 0.5
+      ? 2 * rawT * rawT                        // ease-in first half
+      : 1 - Math.pow(-2 * rawT + 2, 2) / 2;   // ease-out second half
+
+    const y     = startY + (jarInsideY - startY) * t;
+    const scale = 1.0 - t * 0.55;   // shrinks as it enters jar
+    const rot   = startRot + t * 30;
+
+    // Glow pulses as it gets close to jar mouth
+    const nearMouth = rawT > 0.4 && rawT < 0.75;
+    const glowStr   = nearMouth ? `drop-shadow(0 0 ${(1 - Math.abs(rawT - 0.575) * 4) * 20 + 4}px rgba(200,160,255,0.9))` : '';
+
+    el.style.left      = (jarCentreX - 40) + 'px';
+    el.style.top       = y + 'px';
+    el.style.transform = `scale(${scale.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+    el.style.opacity   = rawT < 0.85 ? '1' : (1 - (rawT - 0.85) / 0.15).toFixed(3);
+    el.style.filter    = glowStr;
+
+    if (rawT < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      el.style.display = 'none';
+      el.style.filter  = '';
+      if (onDone) onDone();
+    }
+  }
+
+  requestAnimationFrame(tick);
+}
+
+</script>
